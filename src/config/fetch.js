@@ -7,12 +7,16 @@ import {
   setAuthTokens,
 } from "./storage";
 
-export const BASE_URL = (
+const RAW_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_KEY ||
   import.meta.env.REACT_APP_API_KEY ||
   ""
 ).replace(/\/+$/, "");
+
+export const BASE_URL = RAW_BASE_URL.endsWith("/api/v1")
+  ? RAW_BASE_URL
+  : `${RAW_BASE_URL}/api/v1`;
 
 const TOKEN_EXPIRED_PATTERN = /token expired/i;
 const TOKEN_INVALID_PATTERN = /token invalid|server need token|unauthorized/i;
@@ -25,10 +29,10 @@ export const isAuthInvalidError = (status, message = "") =>
   TOKEN_EXPIRED_PATTERN.test(message) ||
   TOKEN_INVALID_PATTERN.test(message);
 
-const fetch = axios.create();
+const apiClient = axios.create();
 let refreshPromise = null;
 
-fetch.interceptors.request.use(
+apiClient.interceptors.request.use(
   (config) => {
     const token = getToken();
     if (token) {
@@ -46,7 +50,7 @@ fetch.interceptors.request.use(
   (error) => Promise.reject(error),
 );
 
-fetch.interceptors.response.use(
+apiClient.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
@@ -84,7 +88,7 @@ fetch.interceptors.response.use(
           }
           const newToken = await refreshPromise;
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
-          return fetch(originalRequest);
+          return apiClient(originalRequest);
         } catch (refreshError) {
           clearStorage();
           return Promise.reject(refreshError);
@@ -98,4 +102,4 @@ fetch.interceptors.response.use(
   },
 );
 
-export default fetch;
+export default apiClient;
