@@ -1,20 +1,18 @@
-import React from 'react'
-import Sidebar from './Sidebar'
-import { Outlet } from 'react-router-dom'
+import React from "react";
+import Sidebar from "./Sidebar";
+import { Outlet } from "react-router-dom";
 
 const Navigate = () => {
-    return (
-        <>
-            <div className='flex'>
-                <div className='w-fit minmd:h-svh minmd:border-e fixed bottom-0 md:w-full bg-white'>
-                    <Sidebar />
-                </div>
-                <div className='w-svw minxl:ms-48 minmd:ms-20 md:my-12'>
-                    <Outlet />
-                </div>
-            </div>
-        </>
-    )
-}
+  return (
+    <div className="flex min-h-svh w-full bg-white text-gray-900 dark:bg-[#0f1115] dark:text-gray-100">
+      <div className="fixed bottom-0 left-0 z-50 bg-white dark:bg-[#14171d] md:w-full md:border-t dark:border-gray-800 minmd:top-0 minmd:h-svh minmd:w-20 minxl:w-48 minmd:border-e">
+        <Sidebar />
+      </div>
+      <main className="w-full flex-1 min-w-0 minmd:ms-20 minxl:ms-48 md:pb-16">
+        <Outlet />
+      </main>
+    </div>
+  );
+};
 
-export default Navigate
+export default Navigate;
