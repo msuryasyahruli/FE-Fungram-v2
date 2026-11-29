@@ -48,7 +48,7 @@ VITE_API_BASE_URL=http://localhost:2525
 # Start development server (http://localhost:3000)
 npm run dev
 
-# Build for production (outputs to build/)
+# Build for production (outputs to dist/)
 npm run build
 
 # Preview production build locally
