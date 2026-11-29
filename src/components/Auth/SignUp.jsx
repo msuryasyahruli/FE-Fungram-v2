@@ -1,48 +1,127 @@
-import React, { useState } from 'react'
-import { useDispatch } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
-import registerAction from '../../config/redux/action/usersAction/registerAction';
+import React from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { registerUser } from "../../config/redux/actions/userAction";
+import logoImg from "../../assets/image/FuntechGramLogoB.png";
+import Button from "../Button/Button";
+import Form from "../Form/Form";
+import FormInput from "../Form/FormInput";
 
 const SignUp = () => {
-    const navigate = useNavigate();
-    const dispatch = useDispatch()
+  const navigate = useNavigate();
 
-    const [userData, setUserData] = useState({
-        user_email: "",
-        user_fullname: "",
-        user_nickname: "",
-        user_password: ""
-    });
+  const methods = useForm({
+    defaultValues: {
+      user_email: "",
+      user_fullname: "",
+      user_nickname: "",
+      user_password: "",
+    },
+    mode: "onTouched",
+  });
 
-    const userChange = (e) => {
-        setUserData({
-            ...userData,
-            [e.target.name]: e.target.value,
-        });
-    };
+  const {
+    formState: { isSubmitting },
+  } = methods;
 
-    const userSubmit = () => {
-        dispatch(registerAction(userData, navigate))
-    };
+  const handleRegister = async (values) => {
+    try {
+      const res = await registerUser(values);
+      if (res?.statusCode === 201) {
+        navigate("/login");
+      }
+    } catch {
+      // handled by toast in registerUser
+    }
+  };
 
-    return (
-        <>
-            <div className='grid justify-center items-center h-svh'>
-                <div className='w-96 p-3 text-center items-center'>
-                    <img src={require('../../assets/image/FuntechGramLogoB.png')} alt="logo" className='p-10' />
-                    <div className='flex-col flex gap-2'>
-                        <input type="email" placeholder='Email' name='user_email' id='user_email' onChange={userChange} className='border-b py-3 outline-none' />
-                        <input type="text" placeholder='Fullname' name='user_fullname' id='user_fullname' onChange={userChange} className='border-b py-3 outline-none' />
-                        <input type="text" placeholder='Username' name='user_nickname' id='user_nickname' onChange={userChange} className='border-b py-3 outline-none' />
-                        <input type="password" placeholder='Password' name='user_password' id='user_password' onChange={userChange} className='border-b py-3 outline-none' />
-                    </div>
-                    {!userData.user_email ? <button onClick={userSubmit} className='my-6 border-b-2 px-5 py-2 border-gray-400 text-gray-400' disabled>Sign Up</button> :
-                        <button onClick={userSubmit} className='my-6 border-b-2 border-blue-700 px-5 py-2 text-blue-700 hover:font-medium'>Sign Up</button>}
-                    <p>Already have Funtechgram account? <span><Link to={'/'} className='text-red-500'>Login</Link></span></p>
-                </div>
-            </div>
-        </>
-    )
-}
+  return (
+    <div className="grid justify-center items-center min-h-svh px-4">
+      <div className="w-full max-w-96 p-3 text-center items-center">
+        <img
+          src={logoImg}
+          alt="Fungram"
+          width={280}
+          height={84}
+          fetchPriority="high"
+          className="mx-auto p-10 h-auto w-full max-w-[280px] dark:brightness-0 dark:invert"
+        />
+        <Form methods={methods} onSubmit={handleRegister}>
+          <div className="flex-col flex gap-3">
+            <FormInput
+              name="user_email"
+              label="Email"
+              type="email"
+              placeholder="email@example.com"
+              autoComplete="email"
+              rules={{
+                required: "Email is required",
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Invalid email address",
+                },
+              }}
+            />
+            <FormInput
+              name="user_fullname"
+              label="Fullname"
+              type="text"
+              placeholder="Your name"
+              autoComplete="name"
+              rules={{
+                required: "Fullname is required",
+              }}
+            />
+            <FormInput
+              name="user_nickname"
+              label="Username"
+              type="text"
+              placeholder="Choose a username"
+              autoComplete="username"
+              rules={{
+                required: "Username is required",
+                minLength: {
+                  value: 3,
+                  message: "Username must be at least 3 characters",
+                },
+              }}
+            />
+            <FormInput
+              name="user_password"
+              label="Password"
+              type="password"
+              placeholder="At least 6 characters"
+              autoComplete="new-password"
+              rules={{
+                required: "Password is required",
+                minLength: {
+                  value: 6,
+                  message: "Password must be at least 6 characters",
+                },
+              }}
+            />
+          </div>
+          <Button
+            type="submit"
+            variant="primary"
+            size="md"
+            loading={isSubmitting}
+            sx={{ my: 3, px: 4 }}
+          >
+            Sign Up
+          </Button>
+        </Form>
+        <p>
+          Already have Funtechgram account?{" "}
+          <span>
+            <Link to="/login" className="text-red-500">
+              Login
+            </Link>
+          </span>
+        </p>
+      </div>
+    </div>
+  );
+};
 
-export default SignUp
+export default SignUp;
