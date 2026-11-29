@@ -1,73 +1,59 @@
-# Getting Started with Create React App
+# Fungram Web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Photo-sharing social web application built with React 18, Vite 8, Redux, Tailwind CSS, and Material UI.
 
-## Available Scripts
+<img src="./src/assets/fungram.png" alt="Fungram preview" width="600" />
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Authentication:** Sign in, sign up, persistent JWT sessions, and automatic access token refresh via Axios interceptors (`src/config/fetch.js`).
+- **Feed & Explore:** Infinite-scroll home feed and 3-column explore grid with multi-image Swiper carousel (`CarouselImg`).
+- **Post Detail Modal:** Native `<dialog>` modal overlay (`/p/:postId`) with background scroll containment, comments (create & delete with confirmation), post deletion, share link copy, and bookmark/like toggles.
+- **Create Post:** Drag-and-drop multi-image uploader (up to 10 JPG/PNG images, max 2 MB each) with thumbnail management and caption counter.
+- **Unified Profile & Settings:** Single profile route (`/:userNick`) for both own and other users, profile photo upload (Cloudinary via API), bio/username editing with `react-hook-form`, and 3-state theme switcher (`System`, `Light`, `Dark`).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Build & Test:** Vite 8, Vitest, jsdom, Testing Library
+- **UI & Styling:** React 18, Tailwind CSS 3, Material UI (`@mui/material`), `react-icons/bs`, `Plus Jakarta Sans`
+- **State & Routing:** Redux, `redux-thunk`, React Router v6
+- **Forms & Media:** `react-hook-form`, Swiper 11, SweetAlert2, `react-infinite-scroll-component`
 
-### `npm test`
+## Getting Started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Prerequisites
 
-### `npm run build`
+- Node.js `20.x` or newer
+- Running instance of [BE-Fungram](https://github.com/msuryasyahruli/BE-Fungram)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Install Dependencies
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3. Configure Environment
 
-### `npm run eject`
+Create a `.env` file in the project root:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```env
+VITE_API_BASE_URL=http://localhost:2525/api/v1
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+(`VITE_API_KEY` and `REACT_APP_API_KEY` are also supported as fallbacks.)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 4. Available Scripts
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+# Start development server (http://localhost:3000)
+npm run dev
 
-## Learn More
+# Build for production (outputs to build/)
+npm run build
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Preview production build locally
+npm run preview
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-Develop
-<img src="./src/assets/fungram.png" alt="example" />
+# Run unit tests
+npm test
+```
