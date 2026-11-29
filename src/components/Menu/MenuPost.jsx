@@ -1,65 +1,65 @@
-import React from 'react'
-import { IconButton, Menu, MenuItem } from '@mui/material';
+import React from "react";
+import ActionMenu from "./ActionMenu";
+import { confirmModal } from "../Modal/AlertModal";
+import { deletePost } from "../../config/redux/actions/postAction";
+import Toast from "../../config/toast";
 
-import { BsThreeDots } from 'react-icons/bs';
-import { useDispatch } from 'react-redux';
-import deletePostAction from '../../config/redux/action/postsAction/deletePostAction';
-import Swal from 'sweetalert2';
+const copyPostLink = async (id) => {
+  const url = `${window.location.origin}/p/${id}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    Toast.fire({ icon: "success", title: "Post link copied" });
+  } catch {
+    Toast.fire({ icon: "info", title: url });
+  }
+};
 
-const MenuEdit = ({ id, img }) => {
-    const dispatch = useDispatch()
-    const [anchorEl, setAnchorEl] = React.useState(null);
-    const open = Boolean(anchorEl);
-
-    const handleClick = (event) => {
-        setAnchorEl(event.currentTarget);
-    };
-    const handleClose = () => {
-        setAnchorEl(null);
-    };
-
-    const handleDelete = () => {
-        Swal.fire({
-            title: "Are you sure you want to delete this post?",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, delete it!"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                dispatch(deletePostAction(id, img))
-            }
-        });
+const MenuPost = ({
+  id,
+  isOwner = true,
+  container,
+  onDelete,
+  onDeleted,
+  menuId,
+}) => {
+  const handleDefaultDelete = async () => {
+    const confirmed = await confirmModal({
+      title: "Delete post?",
+      text: "This action cannot be undone.",
+    });
+    if (confirmed) {
+      const deleted = await deletePost(id);
+      if (deleted) {
+        onDeleted?.();
+      }
     }
+  };
 
-    return (
-        <>
-            <IconButton
-                aria-label="more"
-                id="long-button"
-                aria-controls={open ? 'long-menu' : undefined}
-                aria-expanded={open ? 'true' : undefined}
-                aria-haspopup="true"
-                onClick={handleClick}
-            >
-                <BsThreeDots />
-            </IconButton>
-            <Menu
-                id="long-menu"
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleClose}
-            >
-                <MenuItem onClick={handleClose}>
-                    <div>Edit</div>
-                </MenuItem>
-                <MenuItem onClick={handleClose}>
-                    <div onClick={handleDelete}>Delete</div>
-                </MenuItem>
-            </Menu>
-        </>
-    )
-}
+  const items = [
+    {
+      key: "copy-link",
+      label: "Copy link",
+      onClick: () => copyPostLink(id),
+    },
+    ...(isOwner
+      ? [
+          {
+            key: "delete",
+            label: "Delete",
+            destructive: true,
+            onClick: onDelete || handleDefaultDelete,
+          },
+        ]
+      : []),
+  ];
 
-export default MenuEdit
+  return (
+    <ActionMenu
+      id={menuId || `post-menu-${id ?? "default"}`}
+      container={container}
+      items={items}
+    />
+  );
+};
+
+export default MenuPost;
