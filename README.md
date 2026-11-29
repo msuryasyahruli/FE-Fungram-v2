@@ -15,15 +15,15 @@ Photo-sharing social web application built with React 18, Vite 8, Redux, Tailwin
 ## Tech Stack
 
 - **Build & Test:** Vite 8, Vitest, jsdom, Testing Library
-- **UI & Styling:** React 18, Tailwind CSS 3, Material UI (`@mui/material`), `react-icons/bs`, `Plus Jakarta Sans`
-- **State & Routing:** Redux, `redux-thunk`, React Router v6
-- **Forms & Media:** `react-hook-form`, Swiper 11, SweetAlert2, `react-infinite-scroll-component`
+- **UI & Styling:** React 18, Tailwind CSS 3, Material UI (`@mui/material`), `react-icons/fa6`, `Plus Jakarta Sans`
+- **State & Routing:** Redux, `redux-thunk`, React Router v7
+- **Forms & Media:** `react-hook-form`, Swiper 14, SweetAlert2, `react-infinite-scroll-component`
 
 ## Getting Started
 
 ### 1. Prerequisites
 
-- Node.js `20.x` or newer
+- Node.js `24.x`
 - Running instance of [BE-Fungram](https://github.com/msuryasyahruli/BE-Fungram)
 
 ### 2. Install Dependencies
@@ -37,7 +37,7 @@ npm install
 Create a `.env` file in the project root:
 
 ```env
-VITE_API_BASE_URL=http://localhost:2525/api/v1
+VITE_API_BASE_URL=http://localhost:2525
 ```
 
 (`VITE_API_KEY` and `REACT_APP_API_KEY` are also supported as fallbacks.)
