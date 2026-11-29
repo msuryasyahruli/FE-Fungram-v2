@@ -1,12 +1,14 @@
 import { combineReducers } from "redux";
-import postsReducer from "./postsReducer";
-import usersReducer from "./usersReducer";
-import commentsReducer from "./commentsReducer";
+import userReducer from "./userReducer";
+import postReducer from "./postReducer";
+import commentReducer from "./commentReducer";
+import storyReducer from "./storyReducer";
 
 const rootReducer = combineReducers({
-    posts: postsReducer,
-    users: usersReducer,
-    comments: commentsReducer,
-})
+  user: userReducer,
+  post: postReducer,
+  comment: commentReducer,
+  story: storyReducer,
+});
 
-export default rootReducer
+export default rootReducer;
