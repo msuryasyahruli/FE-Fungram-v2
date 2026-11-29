@@ -180,8 +180,8 @@ const PostDetailModal = () => {
           </section>
 
           <section className="minmd:border-s dark:border-gray-800 md:h-full minmd:w-[448px] md:w-full flex flex-col">
-            <div className="flex p-3 justify-between items-center border-b border-gray-200 dark:border-gray-800">
-              <div className="flex items-center gap-2">
+            <div className="flex py-1 minmd:p-3 justify-between items-center border-b border-gray-200 dark:border-gray-800">
+              <div className="flex w-full items-center justify-between">
                 <div className="minmd:hidden">
                   <Button
                     variant="icon"
@@ -213,8 +213,8 @@ const PostDetailModal = () => {
                     )}
                   </p>
                 </Link>
-              </div>
-              <div className="text-xl">
+                {/* </div>
+              <div className="text-xl"> */}
                 <MenuPost
                   id={postId}
                   menuId="post-detail-menu"
@@ -312,8 +312,8 @@ const PostDetailModal = () => {
             )}
 
             <section className="bottom-0 w-full border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#181b21]">
-              <div className="flex justify-between text-2xl px-3 pt-3 pb-1">
-                <div className="flex space-x-2">
+              <div className="flex justify-between minmd:m-2">
+                <div className="flex minmd:space-x-2">
                   <Button
                     variant="icon"
                     aria-label={isLiked ? "Unlike post" : "Like post"}
@@ -326,12 +326,14 @@ const PostDetailModal = () => {
                       <FaRegHeart />
                     )}
                   </Button>
-                  <label
-                    htmlFor="comment"
-                    className="inline-flex items-center justify-center md:min-w-[44px] md:min-h-[44px] hover:text-gray-500 my-auto cursor-pointer p-1"
-                  >
-                    <FaRegComment />
-                  </label>
+                  <Button variant="icon">
+                    <label
+                      htmlFor="comment"
+                      className="inline-flex items-center justify-center md:min-w-[44px] md:min-h-[44px] hover:text-gray-500"
+                    >
+                      <FaRegComment />
+                    </label>
+                  </Button>
                   <Button
                     variant="icon"
                     aria-label="Share post"
@@ -356,7 +358,7 @@ const PostDetailModal = () => {
               <Form
                 methods={commentForm}
                 onSubmit={handleSubmitComment}
-                className="mx-3 mb-2 flex items-center gap-2"
+                className="mx-1 mb-1 flex items-center gap-2"
               >
                 <input
                   type="text"

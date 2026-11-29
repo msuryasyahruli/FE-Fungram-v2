@@ -85,8 +85,8 @@ const Card = ({ post }) => {
 
       {images.length > 0 && <CarouselImg images={images} />}
 
-      <div className="flex justify-between text-2xl my-2 2sm:px-2">
-        <div className="flex space-x-2">
+      <div className="flex justify-between minmd:my-2">
+        <div className="flex minmd:space-x-2">
           <Button
             variant="icon"
             aria-label={isLiked ? "Unlike" : "Like"}
