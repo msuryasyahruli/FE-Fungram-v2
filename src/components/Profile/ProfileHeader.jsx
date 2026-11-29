@@ -1,5 +1,5 @@
 import React from "react";
-import { BsArrowLeft, BsGearFill, BsPatchCheckFill } from "react-icons/bs";
+import { FaArrowLeft, FaCircleCheck, FaGear } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import Avatar from "../Avatar/Avatar";
 import Button from "../Button/Button";
@@ -55,7 +55,7 @@ const ProfileHeader = ({
             className="p-2"
             onClick={openSettings}
           >
-            <BsGearFill className="w-6 h-6" />
+            <FaGear className="w-6 h-6" />
           </Button>
         ) : (
           <Button
@@ -64,13 +64,13 @@ const ProfileHeader = ({
             className="p-2"
             onClick={() => navigate(-1)}
           >
-            <BsArrowLeft className="w-6 h-6" />
+            <FaArrowLeft className="w-6 h-6" />
           </Button>
         )}
         <p className="font-semibold text-base flex items-center gap-1">
           {displayNick}
           {user.is_verified_badge && (
-            <BsPatchCheckFill
+            <FaCircleCheck
               className="text-blue-500 text-sm"
               aria-label="Verified"
             />
@@ -96,7 +96,7 @@ const ProfileHeader = ({
             <p className="text-xl flex items-center gap-1.5">
               <span>{displayNick}</span>
               {user.is_verified_badge && (
-                <BsPatchCheckFill
+                <FaCircleCheck
                   className="text-blue-500 text-base"
                   aria-label="Verified"
                 />

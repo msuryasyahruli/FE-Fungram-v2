@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Menu, MenuItem } from "@mui/material";
-import { BsThreeDots } from "react-icons/bs";
+import { FaEllipsis } from "react-icons/fa6";
 import Button from "../Button/Button";
 
 const ActionMenu = ({
@@ -8,7 +8,7 @@ const ActionMenu = ({
   id = "action-menu",
   container,
   ariaLabel = "More options",
-  icon = <BsThreeDots />,
+  icon = <FaEllipsis />,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);

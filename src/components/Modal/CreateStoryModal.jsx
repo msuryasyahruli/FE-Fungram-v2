@@ -1,16 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { BsImages, BsX } from "react-icons/bs";
+import { FaImages, FaXmark } from "react-icons/fa6";
 import Modal from "./Modal";
 import Button from "../Button/Button";
 import Form from "../Form/Form";
 import FormInput from "../Form/FormInput";
 import { alertModal } from "./AlertModal";
 import { createStory } from "../../config/redux/actions/storyAction";
+import { validateImageFile } from "../../utils/imageValidation";
 
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_CAPTION_LENGTH = 200;
-const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png"];
 
 const CreateStoryModal = ({ open, onClose, onCreated }) => {
   const modalRef = useRef(null);
@@ -51,20 +50,12 @@ const CreateStoryModal = ({ open, onClose, onCreated }) => {
     e.target.value = "";
     if (!file) return;
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
+    const validation = validateImageFile(file, "Story image");
+    if (!validation.ok) {
       alertModal({
         target: modalRef.current || undefined,
-        title: "Unsupported format",
-        text: "Only JPG, JPEG, and PNG images are allowed.",
-      });
-      return;
-    }
-
-    if (file.size > MAX_FILE_BYTES) {
-      alertModal({
-        target: modalRef.current || undefined,
-        title: "File too large",
-        text: "Story image must be 2MB or smaller.",
+        title: validation.title,
+        text: validation.text,
       });
       return;
     }
@@ -103,7 +94,7 @@ const CreateStoryModal = ({ open, onClose, onCreated }) => {
             aria-label="Close"
             onClick={handleClose}
           >
-            <BsX className="text-xl" />
+            <FaXmark className="text-xl" />
           </Button>
         </header>
 
@@ -137,7 +128,7 @@ const CreateStoryModal = ({ open, onClose, onCreated }) => {
           ) : (
             <div className="flex min-h-[240px] flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-gray-300 bg-gray-50 p-6 text-center dark:border-gray-700 dark:bg-[#14171d]">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-200 text-2xl text-gray-700 dark:bg-gray-800 dark:text-gray-200">
-                <BsImages aria-hidden="true" />
+                <FaImages aria-hidden="true" />
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-800 dark:text-gray-100">

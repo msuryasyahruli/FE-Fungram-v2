@@ -25,5 +25,5 @@ Fungram is a photo-first social sharing web app. The interface stays quiet and s
 ## Components & Elevation
 - **Radius:** `6px` (`rounded-md`) for buttons, `8px` (`rounded-lg`) for inputs, cards, and modals, `9999px` (`rounded-full`) for avatars, search pills, and toast notifications.
 - **Elevation:** Flat by default with 1px borders; shadows are reserved strictly for top-layer modals, dropdown menus, carousel nav controls, and toasts.
-- **Icons:** Single consistent library (`react-icons/bs`) across navigation, post actions, and modals.
+- **Icons:** Single consistent library (`react-icons/fa6`) across navigation, post actions, and modals.
 - **Touch targets:** Interactive icon controls expand to at least `44x44px` on viewports `<= 767px`.

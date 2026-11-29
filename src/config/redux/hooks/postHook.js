@@ -6,26 +6,6 @@ import {
   getUserPosts,
 } from "../actions/postAction";
 
-export const usePosts = (params, refetch) => {
-  const dispatch = useDispatch();
-  const { data, pagination, isLoading, isError } = useSelector(
-    (s) => s.post.posts
-  );
-  const serializedParams = JSON.stringify(params);
-
-  useEffect(() => {
-    dispatch(getPosts(params));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [serializedParams, refetch]);
-
-  return {
-    posts: data || [],
-    pagination,
-    isLoading,
-    isError,
-  };
-};
-
 export const useDetailPost = (id, refetch) => {
   const dispatch = useDispatch();
   const { data, isLoading, isError } = useSelector((s) => s.post.postDetail);

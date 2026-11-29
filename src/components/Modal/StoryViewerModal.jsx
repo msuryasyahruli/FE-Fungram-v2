@@ -1,34 +1,23 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  BsChevronLeft,
-  BsChevronRight,
-  BsPatchCheckFill,
-  BsPauseFill,
-  BsPlayFill,
-  BsTrash,
-  BsX,
-} from "react-icons/bs";
+  FaChevronLeft,
+  FaChevronRight,
+  FaCircleCheck,
+  FaPause,
+  FaPlay,
+  FaTrash,
+  FaXmark,
+} from "react-icons/fa6";
 import Modal from "./Modal";
 import Avatar from "../Avatar/Avatar";
 import Button from "../Button/Button";
 import { confirmModal } from "./AlertModal";
 import { deleteStory } from "../../config/redux/actions/storyAction";
 import { getUserId } from "../../config/storage";
+import { formatRelativeTime } from "../../utils/formatTime";
 
 const STORY_DURATION_MS = 5000;
-
-const formatTimeAgo = (value) => {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  const diffSec = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
-  if (diffSec < 60) return "just now";
-  const diffMin = Math.floor(diffSec / 60);
-  if (diffMin < 60) return `${diffMin}m`;
-  const diffHr = Math.floor(diffMin / 60);
-  return `${diffHr}h`;
-};
 
 const StoryViewerModal = ({
   open,
@@ -176,13 +165,13 @@ const StoryViewerModal = ({
                 {activeGroup.user_nickname}
               </span>
               {activeGroup.is_verified_badge && (
-                <BsPatchCheckFill
+                <FaCircleCheck
                   className="flex-shrink-0 text-xs text-blue-400"
                   aria-label="Verified"
                 />
               )}
               <span className="text-xs text-gray-300">
-                {formatTimeAgo(activeStory.created_at)}
+                {formatRelativeTime(activeStory.created_at)}
               </span>
             </div>
           </Link>
@@ -195,7 +184,7 @@ const StoryViewerModal = ({
               onClick={() => setIsPaused((p) => !p)}
               sx={{ color: "#ffffff" }}
             >
-              {isPaused ? <BsPlayFill /> : <BsPauseFill />}
+              {isPaused ? <FaPlay /> : <FaPause />}
             </Button>
             {isOwner && (
               <Button
@@ -205,7 +194,7 @@ const StoryViewerModal = ({
                 onClick={handleDelete}
                 sx={{ color: "#ffffff", "&:hover": { color: "#f87171" } }}
               >
-                <BsTrash />
+                <FaTrash />
               </Button>
             )}
             <Button
@@ -215,7 +204,7 @@ const StoryViewerModal = ({
               onClick={onClose}
               sx={{ color: "#ffffff" }}
             >
-              <BsX className="text-2xl" />
+              <FaXmark className="text-2xl" />
             </Button>
           </div>
         </div>
@@ -246,7 +235,7 @@ const StoryViewerModal = ({
               "&:hover": { backgroundColor: "rgba(0, 0, 0, 0.8)" },
             }}
           >
-            <BsChevronLeft />
+            <FaChevronLeft />
           </Button>
         )}
 
@@ -266,7 +255,7 @@ const StoryViewerModal = ({
               "&:hover": { backgroundColor: "rgba(0, 0, 0, 0.8)" },
             }}
           >
-            <BsChevronRight />
+            <FaChevronRight />
           </Button>
         )}
       </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { BsImages } from "react-icons/bs";
+import { FaImages } from "react-icons/fa6";
 import classNames from "classnames";
 import noPostsImg from "../../assets/image/noposts.png";
 
@@ -58,7 +58,7 @@ const PostGrid = ({
                   aria-label="Multiple images"
                   className="pointer-events-none absolute top-2 right-2 rounded bg-black/50 p-1 text-xs text-white"
                 >
-                  <BsImages />
+                  <FaImages />
                 </span>
               )}
             </Link>

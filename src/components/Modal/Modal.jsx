@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
-import { BsXCircleFill } from "react-icons/bs";
+import { FaCircleXmark } from "react-icons/fa6";
 import Swal from "sweetalert2";
 import classNames from "classnames";
 import Button from "../Button/Button";
@@ -77,7 +77,7 @@ const Modal = forwardRef(
               },
             }}
           >
-            <BsXCircleFill />
+            <FaCircleXmark />
           </Button>
         )}
 

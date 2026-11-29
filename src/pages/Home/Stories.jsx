@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { BsPlus } from "react-icons/bs";
+import { FaPlus } from "react-icons/fa6";
 import Avatar from "../../components/Avatar/Avatar";
 import Button from "../../components/Button/Button";
 import CreateStoryModal from "../../components/Modal/CreateStoryModal";
@@ -78,24 +78,33 @@ const Stories = () => {
               />
             </Button>
             <Button
-              variant="primary"
+              variant="icon"
               size="sm"
               aria-label="Create new story"
               onClick={() => setCreateOpen(true)}
               sx={{
                 position: "absolute",
-                bottom: 0,
-                right: 0,
-                width: 22,
-                height: 22,
-                minWidth: 22,
-                minHeight: 22,
+                bottom: -1,
+                right: -1,
+                width: 24,
+                height: 24,
+                minWidth: 24,
+                minHeight: 24,
                 p: 0,
                 borderRadius: "9999px",
-                border: "2px solid var(--bg-canvas, #ffffff)",
+                "@media (max-width: 767px)": {
+                  bottom: -11,
+                  right: -11,
+                  width: 44,
+                  height: 44,
+                  minWidth: 44,
+                  minHeight: 44,
+                },
               }}
             >
-              <BsPlus className="text-base" />
+              <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-white bg-[#0095F6] text-white dark:border-[#111318]">
+                <FaPlus className="text-base" />
+              </span>
             </Button>
           </div>
           <span className="w-full truncate text-center text-xs text-gray-700 dark:text-gray-300">

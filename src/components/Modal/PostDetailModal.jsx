@@ -1,31 +1,27 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import {
-  BsArrowLeft,
-  BsBookmark,
-  BsBookmarkFill,
-  BsChatLeftText,
-  BsHeart,
-  BsHeartFill,
-  BsPatchCheckFill,
-  BsShare,
-  BsTrash,
-} from "react-icons/bs";
+  FaArrowLeft,
+  FaBookmark,
+  FaCircleCheck,
+  FaHeart,
+  FaRegBookmark,
+  FaRegComment,
+  FaRegHeart,
+  FaRegPaperPlane,
+  FaTrash,
+} from "react-icons/fa6";
 import { confirmModal } from "./AlertModal";
 import Modal from "./Modal";
-import Toast from "../../config/toast";
 import { useComments, useDetailPost } from "../../config/redux/hooks";
-import {
-  deletePost,
-  toggleLikePost,
-  toggleSavePost,
-} from "../../config/redux/actions/postAction";
+import { deletePost } from "../../config/redux/actions/postAction";
 import {
   createComment,
   deleteComment,
 } from "../../config/redux/actions/commentAction";
 import { getUserNick } from "../../config/storage";
+import { usePostInteractions } from "../../hooks/usePostInteractions";
 import CarouselImg from "../Carousel/CarouselImg";
 import Button from "../Button/Button";
 import Avatar from "../Avatar/Avatar";
@@ -38,47 +34,27 @@ const PostDetailModal = () => {
   const currentUserNick = getUserNick();
 
   const [commentRefetch, setCommentRefetch] = useState(0);
-  const [likesCount, setLikesCount] = useState(0);
-  const [isLiked, setIsLiked] = useState(false);
-  const [isSaved, setIsSaved] = useState(false);
   const [likedComments, setLikedComments] = useState(() => new Set());
 
-  const handleSharePost = async () => {
-    const url = `${window.location.origin}/p/${postId}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      Toast.fire({ icon: "success", title: "Post link copied" });
-    } catch {
-      Toast.fire({ icon: "info", title: url });
-    }
-  };
+  const { postDetail: post, isLoading: postLoading } = useDetailPost(postId);
+  const { comments, isLoading: commentsLoading } = useComments(
+    postId,
+    commentRefetch,
+  );
 
-  const handleToggleLike = async () => {
-    const prevLiked = isLiked;
-    const prevCount = likesCount;
-    setIsLiked(!prevLiked);
-    setLikesCount(prevCount + (prevLiked ? -1 : 1));
-
-    const res = await toggleLikePost(postId);
-    if (res) {
-      setIsLiked(Boolean(res.liked));
-      setLikesCount(Number(res.likes_count) || 0);
-    } else {
-      setIsLiked(prevLiked);
-      setLikesCount(prevCount);
-    }
-  };
-
-  const handleToggleSave = async () => {
-    const prevSaved = isSaved;
-    setIsSaved(!prevSaved);
-    const res = await toggleSavePost(postId);
-    if (res) {
-      setIsSaved(Boolean(res.saved));
-    } else {
-      setIsSaved(prevSaved);
-    }
-  };
+  const {
+    likesCount,
+    isLiked,
+    isSaved,
+    handleToggleLike,
+    handleToggleSave,
+    handleSharePost,
+  } = usePostInteractions({
+    postId,
+    initialLikesCount: post?.likes_count,
+    initialIsLiked: post?.is_liked,
+    initialIsSaved: post?.is_saved,
+  });
 
   const handleToggleCommentLike = (key) => {
     setLikedComments((prev) => {
@@ -103,19 +79,6 @@ const PostDetailModal = () => {
     formState: { isSubmitting },
   } = commentForm;
   const commentText = watch("comment_text");
-
-  const { postDetail: post, isLoading: postLoading } = useDetailPost(postId);
-  const { comments, isLoading: commentsLoading } = useComments(
-    postId,
-    commentRefetch,
-  );
-
-  useEffect(() => {
-    if (!post) return;
-    setLikesCount(Number(post.likes_count) || 0);
-    setIsLiked(Boolean(post.is_liked));
-    setIsSaved(Boolean(post.is_saved));
-  }, [post]);
 
   const dialogRef = useRef(null);
   const closingRef = useRef(false);
@@ -227,7 +190,7 @@ const PostDetailModal = () => {
                     aria-label="Back"
                     className="text-xl"
                   >
-                    <BsArrowLeft />
+                    <FaArrowLeft />
                   </Button>
                 </div>
                 <Link
@@ -243,7 +206,7 @@ const PostDetailModal = () => {
                   <p className="font-semibold cursor-pointer px-2 flex items-center gap-1">
                     <span>{post.user_nickname}</span>
                     {post.is_verified_badge && (
-                      <BsPatchCheckFill
+                      <FaCircleCheck
                         className="text-blue-500 text-xs"
                         aria-label="Verified"
                       />
@@ -320,7 +283,7 @@ const PostDetailModal = () => {
                             }
                             className="hover:text-red-600"
                           >
-                            <BsTrash />
+                            <FaTrash />
                           </Button>
                         )}
                       <Button
@@ -337,9 +300,9 @@ const PostDetailModal = () => {
                         className="hover:text-gray-700"
                       >
                         {likedComments.has(comment.comment_id ?? i) ? (
-                          <BsHeartFill className="text-red-500" />
+                          <FaHeart className="text-red-500" />
                         ) : (
-                          <BsHeart />
+                          <FaRegHeart />
                         )}
                       </Button>
                     </div>
@@ -358,16 +321,16 @@ const PostDetailModal = () => {
                     className="hover:text-gray-500"
                   >
                     {isLiked ? (
-                      <BsHeartFill className="text-red-500" />
+                      <FaHeart className="text-red-500" />
                     ) : (
-                      <BsHeart />
+                      <FaRegHeart />
                     )}
                   </Button>
                   <label
                     htmlFor="comment"
-                    className="hover:text-gray-500 my-auto cursor-pointer p-1"
+                    className="inline-flex items-center justify-center md:min-w-[44px] md:min-h-[44px] hover:text-gray-500 my-auto cursor-pointer p-1"
                   >
-                    <BsChatLeftText />
+                    <FaRegComment />
                   </label>
                   <Button
                     variant="icon"
@@ -375,7 +338,7 @@ const PostDetailModal = () => {
                     onClick={handleSharePost}
                     className="hover:text-gray-500"
                   >
-                    <BsShare />
+                    <FaRegPaperPlane />
                   </Button>
                 </div>
                 <Button
@@ -384,7 +347,7 @@ const PostDetailModal = () => {
                   onClick={handleToggleSave}
                   className="hover:text-gray-500"
                 >
-                  {isSaved ? <BsBookmarkFill /> : <BsBookmark />}
+                  {isSaved ? <FaBookmark /> : <FaRegBookmark />}
                 </Button>
               </div>
               <p className="px-3 pb-2 text-xs font-semibold">

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { BsImages, BsPlusLg, BsTrash, BsX } from "react-icons/bs";
+import { FaImages, FaPlus, FaTrash, FaXmark } from "react-icons/fa6";
 import { alertModal } from "../../components/Modal/AlertModal";
 import { createPost } from "../../config/redux/actions/postAction";
 import { useUser } from "../../config/redux/hooks";
@@ -11,11 +11,10 @@ import CarouselImg from "../../components/Carousel/CarouselImg";
 import Button from "../../components/Button/Button";
 import Form from "../../components/Form/Form";
 import FormInput from "../../components/Form/FormInput";
+import { validateImageFile } from "../../utils/imageValidation";
 
 const MAX_IMAGES = 10;
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_CAPTION_LENGTH = 2200;
-const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png"];
 
 const Index = () => {
   const navigate = useNavigate();
@@ -55,24 +54,15 @@ const Index = () => {
     const incoming = Array.from(fileList || []);
     if (incoming.length === 0) return;
 
-    const invalidType = incoming.find(
-      (file) => !ALLOWED_TYPES.includes(file.type),
-    );
-    if (invalidType) {
-      alertModal({
-        title: "Unsupported format",
-        text: "Only JPG, JPEG, and PNG images are allowed.",
-      });
-      return;
-    }
-
-    const oversized = incoming.find((file) => file.size > MAX_FILE_BYTES);
-    if (oversized) {
-      alertModal({
-        title: "File too large",
-        text: "Each image must be 2MB or smaller.",
-      });
-      return;
+    for (const file of incoming) {
+      const validation = validateImageFile(file, "Each image");
+      if (!validation.ok) {
+        alertModal({
+          title: validation.title,
+          text: validation.text,
+        });
+        return;
+      }
     }
 
     if (items.length + incoming.length > MAX_IMAGES) {
@@ -136,7 +126,7 @@ const Index = () => {
       <Form
         methods={methods}
         onSubmit={handlePost}
-        className="w-full max-w-4xl overflow-hidden bg-white dark:bg-[#181b21] minmd:rounded-lg minmd:border dark:border-gray-800 minmd:shadow-sm"
+        className="w-full max-w-4xl overflow-hidden bg-white dark:bg-[#181b21] minmd:rounded-lg minmd:border dark:border-gray-800"
       >
         <header className="flex h-12 items-center justify-between border-b border-gray-200 dark:border-gray-800 px-4">
           <div className="w-20">
@@ -148,7 +138,7 @@ const Index = () => {
                 onClick={handleClearAll}
                 className="text-gray-600 dark:text-gray-300 hover:text-red-500"
               >
-                <BsTrash />
+                <FaTrash />
               </Button>
             )}
           </div>
@@ -224,7 +214,7 @@ const Index = () => {
                           "&:hover": { backgroundColor: "#000000" },
                         }}
                       >
-                        <BsX />
+                        <FaXmark />
                       </Button>
                     </div>
                   ))}
@@ -242,7 +232,7 @@ const Index = () => {
                         flexShrink: 0,
                       }}
                     >
-                      <BsPlusLg />
+                      <FaPlus />
                     </Button>
                   )}
                 </div>
@@ -262,7 +252,7 @@ const Index = () => {
                 }`}
               >
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-200/80 dark:bg-gray-800 text-3xl text-gray-700 dark:text-gray-200">
-                  <BsImages />
+                  <FaImages />
                 </div>
                 <div className="space-y-1">
                   <p className="text-base font-medium text-gray-800 dark:text-gray-100">

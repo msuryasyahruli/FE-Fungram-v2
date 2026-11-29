@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Keyboard, Navigation, Pagination } from "swiper/modules";
-import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import Button from "../Button/Button";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -88,7 +88,7 @@ const CarouselImg = ({ images = [] }) => {
               onClick={handlePrev}
               sx={{ ...NAV_BUTTON_SX, left: 8 }}
             >
-              <BsChevronLeft />
+              <FaChevronLeft />
             </Button>
           )}
 
@@ -100,7 +100,7 @@ const CarouselImg = ({ images = [] }) => {
               onClick={handleNext}
               sx={{ ...NAV_BUTTON_SX, right: 8 }}
             >
-              <BsChevronRight />
+              <FaChevronRight />
             </Button>
           )}
         </>

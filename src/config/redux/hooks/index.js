@@ -1,6 +1,5 @@
 export { useUser, useAllUsers } from "./userHook";
 export {
-  usePosts,
   useDetailPost,
   useUserPosts,
   usePaginatedPosts,

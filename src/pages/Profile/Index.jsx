@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { BsBookmark, BsGrid3X3 } from "react-icons/bs";
+import { FaRegBookmark, FaTableCells } from "react-icons/fa6";
 import ProfileHeader from "../../components/Profile/ProfileHeader";
 import PostGrid from "../../components/PostGrid/PostGrid";
 import Button from "../../components/Button/Button";
@@ -157,7 +157,7 @@ const Index = () => {
               size="sm"
               role="tab"
               aria-selected={activeTab === "posts"}
-              leftIcon={<BsGrid3X3 />}
+              leftIcon={<FaTableCells />}
               onClick={() => setActiveTab("posts")}
               sx={{
                 borderRadius: 0,
@@ -176,7 +176,7 @@ const Index = () => {
               size="sm"
               role="tab"
               aria-selected={activeTab === "saved"}
-              leftIcon={<BsBookmark />}
+              leftIcon={<FaRegBookmark />}
               onClick={() => setActiveTab("saved")}
               sx={{
                 borderRadius: 0,

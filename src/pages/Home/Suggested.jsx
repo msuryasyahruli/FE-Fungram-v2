@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { BsThreeDotsVertical } from "react-icons/bs";
+import { FaEllipsisVertical } from "react-icons/fa6";
 import SuggestedSection from "../../components/Skeleton/SuggestedSection";
 import Avatar from "../../components/Avatar/Avatar";
 import Button from "../../components/Button/Button";
@@ -75,7 +75,7 @@ const Suggested = () => {
           to="/setting"
           aria-label="Account settings"
         >
-          <BsThreeDotsVertical />
+          <FaEllipsisVertical />
         </Button>
       </div>
 

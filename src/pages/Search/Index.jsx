@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { BsSearch } from "react-icons/bs";
+import { FaMagnifyingGlass } from "react-icons/fa6";
 import { useAllUsers } from "../../config/redux/hooks";
 import Avatar from "../../components/Avatar/Avatar";
 import Button from "../../components/Button/Button";
@@ -38,7 +38,7 @@ const Index = () => {
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
-          <BsSearch className="text-gray-600 dark:text-gray-400" aria-hidden="true" />
+          <FaMagnifyingGlass className="text-gray-600 dark:text-gray-400" aria-hidden="true" />
         </div>
         {query && (
           <div className="flex flex-col bg-gray-100 dark:bg-[#181b21] rounded-lg my-3 p-2 gap-1 max-h-60 overflow-auto w-full">

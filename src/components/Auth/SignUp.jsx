@@ -114,7 +114,10 @@ const SignUp = () => {
         <p>
           Already have Funtechgram account?{" "}
           <span>
-            <Link to="/login" className="text-red-500">
+            <Link
+              to="/login"
+              className="font-medium text-[#0095F6] hover:underline"
+            >
               Login
             </Link>
           </span>

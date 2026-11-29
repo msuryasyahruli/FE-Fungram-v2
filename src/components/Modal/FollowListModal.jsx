@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { BsPatchCheckFill, BsX } from "react-icons/bs";
+import { FaCircleCheck, FaXmark } from "react-icons/fa6";
 import Modal from "./Modal";
 import Avatar from "../Avatar/Avatar";
 import Button from "../Button/Button";
@@ -45,7 +45,7 @@ const FollowListModal = ({ open, title, fetcher, onClose }) => {
           aria-label="Close"
           onClick={onClose}
         >
-          <BsX className="text-xl" />
+          <FaXmark className="text-xl" />
         </Button>
       </header>
 
@@ -74,7 +74,7 @@ const FollowListModal = ({ open, title, fetcher, onClose }) => {
                   <p className="flex items-center gap-1 truncate text-sm font-semibold text-gray-900 dark:text-gray-100">
                     <span className="truncate">{u.user_nickname}</span>
                     {u.is_verified_badge && (
-                      <BsPatchCheckFill
+                      <FaCircleCheck
                         className="flex-shrink-0 text-xs text-blue-500"
                         aria-label="Verified"
                       />

@@ -86,7 +86,10 @@ const SignIn = () => {
         <p>
           Don’t have Funtechgram account?{" "}
           <span>
-            <Link to="/register" className="text-red-500">
+            <Link
+              to="/register"
+              className="font-medium text-[#0095F6] hover:underline"
+            >
               Register
             </Link>
           </span>

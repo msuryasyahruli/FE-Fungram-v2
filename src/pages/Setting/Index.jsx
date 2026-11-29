@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
-  BsArrowLeft,
-  BsCamera,
-  BsDisplay,
-  BsDoorOpenFill,
-  BsMoon,
-  BsSun,
-} from "react-icons/bs";
+  FaArrowLeft,
+  FaCamera,
+  FaDesktop,
+  FaMoon,
+  FaRightFromBracket,
+  FaSun,
+} from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
@@ -19,8 +19,8 @@ import Avatar from "../../components/Avatar/Avatar";
 import Button from "../../components/Button/Button";
 import Form from "../../components/Form/Form";
 import { alertModal, confirmModal } from "../../components/Modal/AlertModal";
+import { validateImageFile } from "../../utils/imageValidation";
 
-const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 const MAX_BIO_LENGTH = 150;
 
 const Index = () => {
@@ -75,10 +75,11 @@ const Index = () => {
     e.target.value = "";
     if (!file) return;
 
-    if (file.size > MAX_PHOTO_BYTES) {
+    const validation = validateImageFile(file, "Profile photo");
+    if (!validation.ok) {
       alertModal({
-        title: "File too large",
-        text: "Profile photo must be 2MB or smaller.",
+        title: validation.title,
+        text: validation.text,
       });
       return;
     }
@@ -142,10 +143,10 @@ const Index = () => {
     {
       value: "system",
       label: `System (${systemTheme})`,
-      icon: <BsDisplay />,
+      icon: <FaDesktop />,
     },
-    { value: "light", label: "Light", icon: <BsSun /> },
-    { value: "dark", label: "Dark", icon: <BsMoon /> },
+    { value: "light", label: "Light", icon: <FaSun /> },
+    { value: "dark", label: "Dark", icon: <FaMoon /> },
   ];
 
   return (
@@ -157,7 +158,7 @@ const Index = () => {
             aria-label="Back"
             onClick={() => navigate(-1)}
           >
-            <BsArrowLeft className="h-5 w-5" />
+            <FaArrowLeft className="h-5 w-5" />
           </Button>
           <h1 className="text-base font-semibold text-gray-900 dark:text-gray-100">
             Edit profile
@@ -214,7 +215,7 @@ const Index = () => {
               <Button
                 variant="primary"
                 size="sm"
-                leftIcon={<BsCamera />}
+                leftIcon={<FaCamera />}
                 onClick={() => fileInputRef.current?.click()}
               >
                 Change photo
@@ -351,7 +352,7 @@ const Index = () => {
             <Button
               variant="danger"
               size="sm"
-              leftIcon={<BsDoorOpenFill />}
+              leftIcon={<FaRightFromBracket />}
               onClick={handleLogout}
             >
               Log out
