@@ -36,7 +36,8 @@ const FormInput = ({
         type={as === "input" ? type : undefined}
         aria-invalid={error ? "true" : undefined}
         className={classNames(
-          "w-full bg-transparent text-gray-900 dark:text-gray-100 border-b py-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500/40",
+          "w-full bg-transparent text-gray-900 dark:text-gray-100 border-b py-2.5 text-sm md:text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500/40",
+          as === "input" && "min-h-[44px]",
           error
             ? "border-red-500"
             : "border-gray-300 dark:border-gray-700 focus:border-blue-500",

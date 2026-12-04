@@ -3,13 +3,10 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import {
   FaArrowLeft,
-  FaBookmark,
   FaCircleCheck,
   FaHeart,
-  FaRegBookmark,
   FaRegComment,
   FaRegHeart,
-  FaRegPaperPlane,
   FaTrash,
 } from "react-icons/fa6";
 import { confirmModal } from "./AlertModal";
@@ -26,6 +23,7 @@ import CarouselImg from "../Carousel/CarouselImg";
 import Button from "../Button/Button";
 import Avatar from "../Avatar/Avatar";
 import MenuPost from "../Menu/MenuPost";
+import PostActionBar from "../PostActions/PostActionBar";
 import Form from "../Form/Form";
 
 const PostDetailModal = () => {
@@ -179,9 +177,9 @@ const PostDetailModal = () => {
             )}
           </section>
 
-          <section className="minmd:border-s dark:border-gray-800 md:h-full minmd:w-[448px] md:w-full flex flex-col">
-            <div className="flex py-1 minmd:p-3 justify-between items-center border-b border-gray-200 dark:border-gray-800">
-              <div className="flex w-full items-center justify-between">
+          <section className="minmd:border-s dark:border-gray-800 md:h-full md:overflow-y-auto minmd:w-[448px] md:w-full flex flex-col">
+            <div className="flex items-center justify-between border-b border-gray-200 px-3 py-2 dark:border-gray-800">
+              <div className="flex min-w-0 items-center gap-2">
                 <div className="minmd:hidden">
                   <Button
                     variant="icon"
@@ -195,7 +193,7 @@ const PostDetailModal = () => {
                 </div>
                 <Link
                   to={`/${post.user_nickname}`}
-                  className="flex items-center"
+                  className="flex min-w-0 items-center"
                 >
                   <Avatar
                     src={post.user_photo}
@@ -203,75 +201,77 @@ const PostDetailModal = () => {
                     alt={post.user_nickname || "profilePic"}
                     className="cursor-pointer"
                   />
-                  <p className="font-semibold cursor-pointer px-2 flex items-center gap-1">
-                    <span>{post.user_nickname}</span>
+                  <p className="flex cursor-pointer items-center gap-1 px-2 font-semibold">
+                    <span className="truncate">{post.user_nickname}</span>
                     {post.is_verified_badge && (
                       <FaCircleCheck
-                        className="text-blue-500 text-xs"
+                        className="flex-shrink-0 text-xs text-blue-500"
                         aria-label="Verified"
                       />
                     )}
                   </p>
                 </Link>
-                {/* </div>
-              <div className="text-xl"> */}
-                <MenuPost
-                  id={postId}
-                  menuId="post-detail-menu"
-                  isOwner={isOwner}
-                  onDelete={handleDeletePost}
-                  container={() => dialogRef.current}
-                />
               </div>
+              <MenuPost
+                id={postId}
+                menuId="post-detail-menu"
+                isOwner={isOwner}
+                onDelete={handleDeletePost}
+                container={() => dialogRef.current}
+              />
             </div>
 
             {postImages.length > 0 && (
-              <div className="minmd:hidden bg-black/5">
+              <div className="minmd:hidden flex-shrink-0 bg-black/5">
                 {postImages.length > 1 ? (
                   <CarouselImg images={postImages} />
                 ) : (
                   <img
                     src={postImages[0]}
                     alt="post"
-                    className="w-full max-h-96 object-contain"
+                    className="w-full max-h-[38svh] object-contain"
                   />
                 )}
               </div>
             )}
 
             {post.post_captions && (
-              <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-800 text-sm bg-gray-50 dark:bg-[#14171d]">
+              <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-800 text-sm bg-gray-50 dark:bg-[#14171d] break-words">
                 <span className="font-semibold pe-1">{post.user_nickname}</span>
                 {post.post_captions}
               </div>
             )}
 
             {comments.length === 0 ? (
-              <div className="justify-center items-center flex flex-1 w-full bg-blue-gray-50 dark:bg-[#11141a]">
-                <p className="text-gray-600 dark:text-gray-400">
+              <div className="flex min-h-[140px] w-full flex-1 items-center justify-center bg-gray-50 dark:bg-[#11141a]">
+                <p className="text-sm text-gray-600 dark:text-gray-400">
                   {commentsLoading ? "Loading comments..." : "No comments yet."}
                 </p>
               </div>
             ) : (
-              <div className="overflow-auto overscroll-contain bg-blue-gray-50 dark:bg-[#11141a] flex-1">
+              <div className="min-h-[140px] flex-1 overflow-auto overscroll-contain bg-gray-50 dark:bg-[#11141a]">
                 {comments.map((comment, i) => (
                   <div
                     key={comment.comment_id ?? i}
-                    className="flex p-3 justify-between items-center"
+                    className="flex items-center justify-between gap-2 p-3"
                   >
-                    <div className="flex items-center">
+                    <div className="flex min-w-0 items-center">
                       <Avatar
+                        src={comment.user_photo}
                         size="sm"
                         alt={comment.user_nickname || "profilePic"}
                       />
-                      <p className="font-normal px-2 text-sm">
-                        <span className="font-semibold pe-1">
+                      <p className="min-w-0 break-words px-2 text-sm font-normal">
+                        <Link
+                          to={`/${comment.user_nickname}`}
+                          className="pe-1 font-semibold hover:underline"
+                        >
                           {comment.user_nickname}
-                        </span>
+                        </Link>
                         {comment.comment_text}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1 text-gray-500">
+                    <div className="flex flex-shrink-0 items-center gap-2 text-gray-500">
                       {comment.user_nickname === currentUserNick &&
                         comment.comment_id && (
                           <Button
@@ -312,53 +312,33 @@ const PostDetailModal = () => {
             )}
 
             <section className="bottom-0 w-full border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#181b21]">
-              <div className="flex justify-between minmd:m-2">
-                <div className="flex minmd:space-x-2">
+              <PostActionBar
+                isLiked={isLiked}
+                isSaved={isSaved}
+                onToggleLike={handleToggleLike}
+                onToggleSave={handleToggleSave}
+                onShare={handleSharePost}
+                className="px-2 pt-2 pb-1"
+                commentControl={
                   <Button
                     variant="icon"
-                    aria-label={isLiked ? "Unlike post" : "Like post"}
-                    onClick={handleToggleLike}
-                    className="hover:text-gray-500"
+                    component="label"
+                    htmlFor="comment"
+                    aria-label="Add comment"
+                    sx={{ cursor: "pointer" }}
+                    className="text-xl text-gray-900 transition-transform hover:text-gray-500 active:scale-95 dark:text-gray-100 dark:hover:text-gray-300"
                   >
-                    {isLiked ? (
-                      <FaHeart className="text-red-500" />
-                    ) : (
-                      <FaRegHeart />
-                    )}
+                    <FaRegComment />
                   </Button>
-                  <Button variant="icon">
-                    <label
-                      htmlFor="comment"
-                      className="inline-flex items-center justify-center md:min-w-[44px] md:min-h-[44px] hover:text-gray-500"
-                    >
-                      <FaRegComment />
-                    </label>
-                  </Button>
-                  <Button
-                    variant="icon"
-                    aria-label="Share post"
-                    onClick={handleSharePost}
-                    className="hover:text-gray-500"
-                  >
-                    <FaRegPaperPlane />
-                  </Button>
-                </div>
-                <Button
-                  variant="icon"
-                  aria-label={isSaved ? "Remove bookmark" : "Bookmark post"}
-                  onClick={handleToggleSave}
-                  className="hover:text-gray-500"
-                >
-                  {isSaved ? <FaBookmark /> : <FaRegBookmark />}
-                </Button>
-              </div>
+                }
+              />
               <p className="px-3 pb-2 text-xs font-semibold">
                 {likesCount} {likesCount === 1 ? "like" : "likes"}
               </p>
               <Form
                 methods={commentForm}
                 onSubmit={handleSubmitComment}
-                className="mx-1 mb-1 flex items-center gap-2"
+                className="mx-3 mb-2.5 flex items-center gap-2"
               >
                 <input
                   type="text"

@@ -6,13 +6,13 @@ import Header from "./Header";
 
 const Index = () => {
   return (
-    <div className="flex w-full px-10 md:px-0">
-      <section className="flex flex-col items-center w-full">
+    <div className="flex w-full justify-center px-6 md:px-0">
+      <section className="flex w-full max-w-[500px] flex-col items-center">
         <Header />
         <Stories />
         <Content />
       </section>
-      <section className="w-96 mx-10 lg:hidden">
+      <section className="ms-10 w-80 flex-shrink-0 lg:hidden">
         <Suggested />
       </section>
     </div>

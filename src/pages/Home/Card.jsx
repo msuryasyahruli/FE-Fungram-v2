@@ -1,19 +1,12 @@
 import React from "react";
-import {
-  FaBookmark,
-  FaCircleCheck,
-  FaHeart,
-  FaRegBookmark,
-  FaRegComment,
-  FaRegHeart,
-  FaRegPaperPlane,
-} from "react-icons/fa6";
+import { FaCircleCheck, FaRegComment } from "react-icons/fa6";
 import { Link, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import CarouselImg from "../../components/Carousel/CarouselImg";
 import Button from "../../components/Button/Button";
 import Avatar from "../../components/Avatar/Avatar";
 import MenuPost from "../../components/Menu/MenuPost";
+import PostActionBar from "../../components/PostActions/PostActionBar";
 import { getUserNick } from "../../config/storage";
 import { getPosts } from "../../config/redux/actions/postAction";
 import { usePostInteractions } from "../../hooks/usePostInteractions";
@@ -83,48 +76,32 @@ const Card = ({ post }) => {
         </div>
       </div>
 
-      {images.length > 0 && <CarouselImg images={images} />}
+      {images.length > 0 && (
+        <div className="overflow-hidden minsm:rounded-lg minsm:border minsm:border-gray-200 dark:minsm:border-gray-800">
+          <CarouselImg images={images} />
+        </div>
+      )}
 
-      <div className="flex justify-between minmd:my-2">
-        <div className="flex minmd:space-x-2">
-          <Button
-            variant="icon"
-            aria-label={isLiked ? "Unlike" : "Like"}
-            className="hover:text-gray-500"
-            onClick={handleToggleLike}
-          >
-            {isLiked ? <FaHeart className="text-red-500" /> : <FaRegHeart />}
-          </Button>
+      <PostActionBar
+        isLiked={isLiked}
+        isSaved={isSaved}
+        onToggleLike={handleToggleLike}
+        onToggleSave={handleToggleSave}
+        onShare={handleSharePost}
+        className="my-1.5 2sm:px-1"
+        commentControl={
           <Button
             variant="icon"
             component={Link}
             to={`/p/${post.post_id}`}
             state={{ background: location }}
             aria-label="Comments"
-            className="hover:text-gray-500"
+            className="text-xl text-gray-900 transition-transform hover:text-gray-500 active:scale-95 dark:text-gray-100 dark:hover:text-gray-300"
           >
             <FaRegComment />
           </Button>
-          <Button
-            variant="icon"
-            aria-label="Share post"
-            className="hover:text-gray-500"
-            onClick={handleSharePost}
-          >
-            <FaRegPaperPlane />
-          </Button>
-        </div>
-        <div>
-          <Button
-            variant="icon"
-            aria-label={isSaved ? "Remove bookmark" : "Bookmark post"}
-            className="hover:text-gray-500"
-            onClick={handleToggleSave}
-          >
-            {isSaved ? <FaBookmark /> : <FaRegBookmark />}
-          </Button>
-        </div>
-      </div>
+        }
+      />
 
       <div className="mb-3 space-y-1 text-sm 2sm:px-2">
         <p className="w-fit font-semibold">

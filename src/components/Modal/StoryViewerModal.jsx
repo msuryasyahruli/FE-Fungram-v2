@@ -121,7 +121,7 @@ const StoryViewerModal = ({
       onClose={onClose}
       ariaLabel={`${activeGroup.user_nickname} story`}
       showCloseButton={false}
-      contentClassName="relative flex h-[88svh] w-full max-w-[420px] flex-col rounded-lg bg-black text-white md:h-full md:max-w-none md:rounded-none"
+      contentClassName="relative flex h-[88svh] w-full max-w-[420px] flex-col rounded-lg bg-black text-white md:h-full md:max-w-none md:rounded-none md:pt-[env(safe-area-inset-top)] md:pb-[env(safe-area-inset-bottom)]"
     >
       <div className="absolute top-0 left-0 right-0 z-20 bg-gradient-to-b from-black/75 via-black/35 to-transparent p-3">
         <div className="mb-2.5 flex gap-1">

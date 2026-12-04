@@ -16,7 +16,7 @@ const Content = () => {
         <Search />
       </div>
       <div className="flex w-full justify-center">
-        <div className="w-full max-w-[60rem] minmd:px-6">
+        <div className="w-full max-w-[60rem] minmd:px-6 minmd:py-6">
           {isError && posts.length === 0 ? (
             <ErrorState
               title="Failed to load posts."

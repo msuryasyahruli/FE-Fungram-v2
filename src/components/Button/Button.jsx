@@ -81,12 +81,18 @@ const SIZE_STYLES = {
     py: 0.5,
     fontSize: "0.8125rem",
     minHeight: 32,
+    "@media (max-width: 767px)": {
+      minHeight: 44,
+    },
   },
   md: {
     px: 2.5,
     py: 0.875,
     fontSize: "0.875rem",
     minHeight: 38,
+    "@media (max-width: 767px)": {
+      minHeight: 44,
+    },
   },
   lg: {
     px: 3.5,
@@ -104,7 +110,10 @@ const BASE_STYLES = {
   lineHeight: 1.25,
   minWidth: "auto",
   transition:
-    "background-color 150ms ease, border-color 150ms ease, opacity 150ms ease",
+    "background-color 150ms ease, border-color 150ms ease, opacity 150ms ease, transform 120ms ease",
+  "&:active:not(:disabled)": {
+    transform: "scale(0.98)",
+  },
 };
 
 const ICON_BASE_STYLES = {

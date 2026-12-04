@@ -52,7 +52,7 @@ const Stories = () => {
       aria-label="Stories"
       className="my-3 w-full max-w-[500px] border-b border-gray-200 pb-3 dark:border-gray-800 2sm:px-2"
     >
-      <div className="flex items-start gap-3 overflow-x-auto py-1">
+      <div className="flex items-start gap-3 overflow-x-auto py-1.5">
         <div className="flex w-16 flex-shrink-0 flex-col items-center gap-1">
           <div className="relative">
             <Button
@@ -77,40 +77,43 @@ const Stories = () => {
                 alt={currentUser?.user_nickname || "Your story"}
               />
             </Button>
-            <Button
-              variant="icon"
-              size="sm"
-              aria-label="Create new story"
-              onClick={() => setCreateOpen(true)}
-              sx={{
-                position: "absolute",
-                bottom: -1,
-                right: -1,
-                width: 24,
-                height: 24,
-                minWidth: 24,
-                minHeight: 24,
-                p: 0,
-                borderRadius: "9999px",
-                "@media (max-width: 767px)": {
-                  bottom: -11,
-                  right: -11,
-                  width: 44,
-                  height: 44,
-                  minWidth: 44,
-                  minHeight: 44,
-                },
-              }}
-            >
-              <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-white bg-[#0095F6] text-white dark:border-[#111318]">
-                <FaPlus className="text-base" />
+            {!hasOwnStory && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 border-white bg-[#0095F6] text-white dark:border-[#111318]"
+              >
+                <FaPlus className="text-xs" />
               </span>
-            </Button>
+            )}
           </div>
           <span className="w-full truncate text-center text-xs text-gray-700 dark:text-gray-300">
             Your story
           </span>
         </div>
+
+        {hasOwnStory && (
+          <div className="flex w-16 flex-shrink-0 flex-col items-center gap-1">
+            <Button
+              variant="icon"
+              aria-label="Create new story"
+              onClick={() => setCreateOpen(true)}
+              sx={{
+                width: 56,
+                height: 56,
+                minWidth: 56,
+                minHeight: 56,
+                p: 0,
+                borderRadius: "9999px",
+                border: "1.5px dashed #9ca3af",
+              }}
+            >
+              <FaPlus className="text-lg text-[#0095F6]" />
+            </Button>
+            <span className="w-full truncate text-center text-xs text-gray-700 dark:text-gray-300">
+              Add story
+            </span>
+          </div>
+        )}
 
         {isLoading && groupedStories.length === 0
           ? Array.from({ length: 4 }).map((_, idx) => (
