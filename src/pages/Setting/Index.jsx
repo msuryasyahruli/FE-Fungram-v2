@@ -11,10 +11,14 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { TextField } from "@mui/material";
-import { clearStorage, getUserId } from "../../config/storage";
+import { getUserId } from "../../config/storage";
 import { useTheme } from "../../config/theme";
 import { useUser } from "../../config/redux/hooks";
-import { getUser, updateUser } from "../../config/redux/actions/userAction";
+import {
+  getUser,
+  logoutUser,
+  updateUser,
+} from "../../config/redux/actions/userAction";
 import Avatar from "../../components/Avatar/Avatar";
 import Button from "../../components/Button/Button";
 import Form from "../../components/Form/Form";
@@ -134,7 +138,7 @@ const Index = () => {
     });
     if (!confirmed) return;
 
-    clearStorage();
+    await logoutUser();
     navigate("/login", { replace: true });
   };
 

@@ -1,5 +1,5 @@
 import fetch, { BASE_URL, isAuthInvalidError } from "../../fetch";
-import { clearStorage, setStorage } from "../../storage";
+import { clearStorage, getRefreshToken, setStorage } from "../../storage";
 import Toast from "../../toast";
 import { USER_TYPES } from "../actionTypes";
 import { runMutation } from "./requestHelper";
@@ -176,5 +176,31 @@ export const fetchFollowing = async (id) => {
     return Array.isArray(data.data) ? data.data : [];
   } catch {
     return [];
+  }
+};
+
+export const searchUsers = async (query) => {
+  const trimmed = String(query || "").trim();
+  if (!trimmed) return [];
+  try {
+    const { data } = await fetch.get(`${BASE_URL}/user/search`, {
+      params: { q: trimmed, limit: 20 },
+    });
+    return Array.isArray(data.data) ? data.data : [];
+  } catch {
+    return [];
+  }
+};
+
+export const logoutUser = async () => {
+  const refreshToken = getRefreshToken();
+  try {
+    if (refreshToken) {
+      await fetch.post(`${BASE_URL}/auth/logout`, { refreshToken });
+    }
+  } catch {
+    // clear local session even if server revoke fails
+  } finally {
+    clearStorage();
   }
 };

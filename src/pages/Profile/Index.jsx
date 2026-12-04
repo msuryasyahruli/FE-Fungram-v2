@@ -7,12 +7,13 @@ import Button from "../../components/Button/Button";
 import FollowListModal from "../../components/Modal/FollowListModal";
 import { useUser, useUserPosts } from "../../config/redux/hooks";
 import { fetchSavedPosts } from "../../config/redux/actions/postAction";
+import { createConversation } from "../../config/redux/actions/conversationAction";
 import {
   fetchFollowers,
   fetchFollowing,
-  toggleFollowUser,
 } from "../../config/redux/actions/userAction";
 import { getUserId, getUserNick } from "../../config/storage";
+import { useFollowToggle } from "../../hooks/useFollowToggle";
 
 const Index = () => {
   const { userNick } = useParams();
@@ -26,10 +27,8 @@ const Index = () => {
   const [activeTab, setActiveTab] = useState("posts");
   const [savedPosts, setSavedPosts] = useState([]);
   const [savedLoading, setSavedLoading] = useState(false);
-
-  const [isFollowing, setIsFollowing] = useState(false);
-  const [followersCount, setFollowersCount] = useState(0);
   const [followModalType, setFollowModalType] = useState(null);
+  const { getState: getFollowState, toggle: toggleFollow } = useFollowToggle();
 
   const {
     data: user,
@@ -49,11 +48,6 @@ const Index = () => {
   }, [userNick]);
 
   useEffect(() => {
-    setIsFollowing(Boolean(user?.is_following));
-    setFollowersCount(Number(user?.followers_count) || 0);
-  }, [user?.user_id, user?.is_following, user?.followers_count]);
-
-  useEffect(() => {
     if (!isOwner || activeTab !== "saved") return undefined;
     let active = true;
     setSavedLoading(true);
@@ -69,21 +63,13 @@ const Index = () => {
     };
   }, [isOwner, activeTab]);
 
-  const handleToggleFollow = async () => {
-    if (!targetUserId || isOwner) return;
-    const prevFollowing = isFollowing;
-    const prevCount = followersCount;
-    setIsFollowing(!prevFollowing);
-    setFollowersCount(prevCount + (prevFollowing ? -1 : 1));
-
-    const res = await toggleFollowUser(targetUserId);
-    if (res) {
-      setIsFollowing(Boolean(res.following));
-      setFollowersCount(Number(res.followers_count) || 0);
-    } else {
-      setIsFollowing(prevFollowing);
-      setFollowersCount(prevCount);
-    }
+  const handleToggleFollow = () => {
+    if (!targetUserId || isOwner) return undefined;
+    return toggleFollow(
+      targetUserId,
+      user?.is_following,
+      user?.followers_count,
+    );
   };
 
   const followListFetcher = useCallback(() => {
@@ -92,6 +78,14 @@ const Index = () => {
       ? fetchFollowers(targetUserId)
       : fetchFollowing(targetUserId);
   }, [targetUserId, followModalType]);
+
+  const handleOpenMessage = async () => {
+    if (!targetUserId || isOwner) return;
+    const conv = await createConversation(targetUserId);
+    if (conv?.id) {
+      navigate(`/chat?c=${conv.id}`);
+    }
+  };
 
   if (!userLoading && userError) {
     return (
@@ -127,6 +121,11 @@ const Index = () => {
 
   const posts = targetUserId ? postByUser : [];
   const followingCount = Number(user?.following_count) || 0;
+  const { following: isFollowing, count: followersCount } = getFollowState(
+    targetUserId,
+    user?.is_following,
+    user?.followers_count,
+  );
 
   return (
     <div className="w-full minmd:py-8 justify-center flex">
@@ -141,6 +140,7 @@ const Index = () => {
           isOwner={isOwner}
           isFollowing={isFollowing}
           onFollow={handleToggleFollow}
+          onMessage={!isOwner && targetUserId ? handleOpenMessage : undefined}
           onOpenFollowers={() => setFollowModalType("followers")}
           onOpenFollowing={() => setFollowModalType("following")}
         />

@@ -20,6 +20,7 @@ const Search = lazy(() => import("../../pages/Search/Index"));
 const Profile = lazy(() => import("../../pages/Profile/Index"));
 const Setting = lazy(() => import("../../pages/Setting/Index"));
 const Explore = lazy(() => import("../../pages/Explore/Content"));
+const Notifications = lazy(() => import("../../pages/Notifications/Index"));
 const Chat = lazy(() => import("../../pages/Chat/Chat"));
 const Post = lazy(() => import("../../pages/Post/Index"));
 const PostDetailModal = lazy(
@@ -93,6 +94,7 @@ const Router = () => {
             <Route index element={<Home />} />
             <Route path="search" element={<Search />} />
             <Route path="explore" element={<Explore />} />
+            <Route path="notifications" element={<Notifications />} />
             <Route path="chat" element={<Chat />} />
             <Route path="post" element={<Post />} />
             <Route path="setting" element={<Setting />} />

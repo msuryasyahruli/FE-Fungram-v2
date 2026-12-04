@@ -14,6 +14,7 @@ const ProfileHeader = ({
   isLoading = false,
   isFollowing = false,
   onFollow,
+  onMessage,
   onOpenFollowers,
   onOpenFollowing,
 }) => {
@@ -29,16 +30,16 @@ const ProfileHeader = ({
       <div className="justify-center minsm:pb-8 animate-pulse">
         <div className="h-fit grid minsm:grid-cols-3 sm:flex p-4 gap-4 items-center">
           <div className="minmd:w-full flex justify-center minsm:col-span-1">
-            <div className="w-36 h-36 sm:w-20 sm:h-20 rounded-full bg-gray-200" />
+            <div className="w-36 h-36 sm:w-20 sm:h-20 rounded-full bg-gray-200 dark:bg-gray-800" />
           </div>
           <div className="minsm:col-span-2 flex-1 space-y-3">
-            <div className="h-6 w-40 rounded bg-gray-200" />
+            <div className="h-6 w-40 rounded bg-gray-200 dark:bg-gray-800" />
             <div className="flex gap-6">
-              <div className="h-4 w-16 rounded bg-gray-200" />
-              <div className="h-4 w-20 rounded bg-gray-200" />
-              <div className="h-4 w-20 rounded bg-gray-200" />
+              <div className="h-4 w-16 rounded bg-gray-200 dark:bg-gray-800" />
+              <div className="h-4 w-20 rounded bg-gray-200 dark:bg-gray-800" />
+              <div className="h-4 w-20 rounded bg-gray-200 dark:bg-gray-800" />
             </div>
-            <div className="h-4 w-56 rounded bg-gray-200" />
+            <div className="h-4 w-56 rounded bg-gray-200 dark:bg-gray-800" />
           </div>
         </div>
       </div>
@@ -79,8 +80,8 @@ const ProfileHeader = ({
         <div className="w-10" />
       </div>
 
-      <div className="h-fit grid minsm:grid-cols-3 sm:flex">
-        <div className="minmd:w-full h-fit flex justify-center md:m-4 minsm:col-span-1">
+      <div className="h-fit grid minsm:grid-cols-3 sm:flex sm:items-center sm:gap-3 sm:px-4 sm:py-3">
+        <div className="minmd:w-full h-fit flex flex-shrink-0 justify-center minsm:col-span-1">
           <Avatar
             src={user.user_photo}
             alt={displayNick || "profile"}
@@ -91,13 +92,13 @@ const ProfileHeader = ({
           />
         </div>
 
-        <div className="minsm:col-span-2 items-center sm:flex md:my-4">
-          <div className="minsm:flex items-center gap-4 py-1">
-            <p className="text-xl flex items-center gap-1.5">
-              <span>{displayNick}</span>
+        <div className="min-w-0 flex-1 minsm:col-span-2 items-center sm:flex">
+          <div className="w-full min-w-0 flex flex-wrap items-center gap-3 py-1 sm:gap-2">
+            <p className="text-xl flex min-w-0 items-center gap-1.5 sm:text-lg">
+              <span className="truncate">{displayNick}</span>
               {user.is_verified_badge && (
                 <FaCircleCheck
-                  className="text-blue-500 text-base"
+                  className="flex-shrink-0 text-blue-500 text-base"
                   aria-label="Verified"
                 />
               )}
@@ -106,20 +107,25 @@ const ProfileHeader = ({
               <Button
                 variant="secondary"
                 size="sm"
-                className="sm:my-2"
                 onClick={openSettings}
               >
                 Edit profile
               </Button>
             ) : (
-              <Button
-                variant={isFollowing ? "secondary" : "primary"}
-                size="sm"
-                className="sm:my-2"
-                onClick={onFollow}
-              >
-                {isFollowing ? "Following" : "Follow"}
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  variant={isFollowing ? "secondary" : "primary"}
+                  size="sm"
+                  onClick={onFollow}
+                >
+                  {isFollowing ? "Following" : "Follow"}
+                </Button>
+                {onMessage && (
+                  <Button variant="secondary" size="sm" onClick={onMessage}>
+                    Message
+                  </Button>
+                )}
+              </div>
             )}
           </div>
 

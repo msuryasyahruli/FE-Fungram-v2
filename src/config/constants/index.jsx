@@ -1,9 +1,11 @@
 import {
+  FaBell,
   FaComment,
   FaCompass,
   FaGear,
   FaHouse,
   FaMagnifyingGlass,
+  FaRegBell,
   FaRegCircleUser,
   FaRegComment,
   FaRegCompass,
@@ -36,6 +38,12 @@ export const getSidebarLinks = (userNick = getUserNick()) => [
     path: "/post",
     icon: <FaRegSquarePlus />,
     iconFill: <FaSquarePlus />,
+  },
+  {
+    key: "Notifications",
+    path: "/notifications",
+    icon: <FaRegBell />,
+    iconFill: <FaBell />,
   },
   {
     key: "Chat",
