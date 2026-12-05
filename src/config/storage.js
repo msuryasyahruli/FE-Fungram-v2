@@ -44,8 +44,10 @@ export function setStorage(data) {
   try {
     if (data.token) localStorage.setItem(TOKEN, data.token);
     if (data.refreshToken) localStorage.setItem(REFRESH_TOKEN, data.refreshToken);
-    if (data.user_id) localStorage.setItem(USER_ID, data.user_id);
-    if (data.user_nickname) localStorage.setItem(USER_NICK, data.user_nickname);
+    const id = data.id ?? data.user_id;
+    const username = data.username ?? data.user_nickname;
+    if (id) localStorage.setItem(USER_ID, id);
+    if (username) localStorage.setItem(USER_NICK, username);
     const currentProfile = getUserData() || {};
     localStorage.setItem(
       PROFILE,
@@ -108,13 +110,13 @@ export function getUserData() {
 export function getUserId() {
   if (typeof window === "undefined") return null;
   const data = getUserData();
-  return data?.user_id ?? localStorage.getItem(USER_ID) ?? null;
+  return data?.id ?? data?.user_id ?? localStorage.getItem(USER_ID) ?? null;
 }
 
 export function getUserNick() {
   if (typeof window === "undefined") return null;
   const data = getUserData();
-  return data?.user_nickname ?? localStorage.getItem(USER_NICK) ?? null;
+  return data?.username ?? data?.user_nickname ?? localStorage.getItem(USER_NICK) ?? null;
 }
 
 export function clearStorage() {

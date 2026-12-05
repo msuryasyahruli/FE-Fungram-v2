@@ -68,7 +68,7 @@ const PostDetailModal = () => {
   };
   const commentForm = useForm({
     defaultValues: {
-      comment_text: "",
+      body: "",
     },
   });
   const {
@@ -77,7 +77,7 @@ const PostDetailModal = () => {
     reset,
     formState: { isSubmitting },
   } = commentForm;
-  const commentText = watch("comment_text");
+  const commentText = watch("body");
 
   const dialogRef = useRef(null);
   const closingRef = useRef(false);
@@ -89,9 +89,9 @@ const PostDetailModal = () => {
   }, [navigate]);
 
   const isOwner = Boolean(
-    post?.user_nickname &&
+    post?.username &&
     currentUserNick &&
-    post.user_nickname === currentUserNick,
+    post.username === currentUserNick,
   );
   const postImages = post?.post_images?.length
     ? post.post_images
@@ -100,11 +100,11 @@ const PostDetailModal = () => {
       : [];
 
   const handleSubmitComment = async (values) => {
-    const text = values.comment_text?.trim();
+    const text = values.body?.trim();
     if (!text) return;
 
     const created = await createComment({
-      comment_text: text,
+      body: text,
       post_id: postId,
     });
     if (created) {
@@ -218,17 +218,17 @@ const PostDetailModal = () => {
                   </Button>
                 </div>
                 <Link
-                  to={`/${post.user_nickname}`}
+                  to={`/${post.username}`}
                   className="flex min-w-0 items-center"
                 >
                   <Avatar
-                    src={post.user_photo}
+                    src={post.avatar_url}
                     size="md"
-                    alt={post.user_nickname || "profilePic"}
+                    alt={post.username || "profilePic"}
                     className="cursor-pointer"
                   />
                   <p className="flex cursor-pointer items-center gap-1 px-2 font-semibold">
-                    <span className="truncate">{post.user_nickname}</span>
+                    <span className="truncate">{post.username}</span>
                     {post.is_verified_badge && (
                       <FaCircleCheck
                         className="flex-shrink-0 text-xs text-blue-500"
@@ -261,10 +261,10 @@ const PostDetailModal = () => {
               </div>
             )}
 
-            {post.post_captions && (
+            {post.caption && (
               <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-800 text-sm bg-gray-50 dark:bg-[#14171d] break-words">
-                <span className="font-semibold pe-1">{post.user_nickname}</span>
-                {post.post_captions}
+                <span className="font-semibold pe-1">{post.username}</span>
+                {post.caption}
               </div>
             )}
 
@@ -282,35 +282,35 @@ const PostDetailModal = () => {
               <div className="min-h-[140px] flex-1 overflow-auto overscroll-contain bg-gray-50 dark:bg-[#11141a]">
                 {comments.map((comment, i) => (
                   <div
-                    key={comment.comment_id ?? i}
+                    key={comment.id ?? i}
                     className="flex items-center justify-between gap-2 p-3"
                   >
                     <div className="flex min-w-0 items-center">
                       <Avatar
-                        src={comment.user_photo}
+                        src={comment.avatar_url}
                         size="sm"
-                        alt={comment.user_nickname || "profilePic"}
+                        alt={comment.username || "profilePic"}
                       />
                       <p className="min-w-0 break-words px-2 text-sm font-normal">
                         <Link
-                          to={`/${comment.user_nickname}`}
+                          to={`/${comment.username}`}
                           className="pe-1 font-semibold hover:underline"
                         >
-                          {comment.user_nickname}
+                          {comment.username}
                         </Link>
-                        {comment.comment_text}
+                        {comment.body}
                       </p>
                     </div>
                     <div className="flex flex-shrink-0 items-center gap-2 text-gray-500">
-                      {comment.user_nickname === currentUserNick &&
-                        comment.comment_id && (
+                      {comment.username === currentUserNick &&
+                        comment.id && (
                           <Button
                             variant="icon"
                             size="sm"
                             aria-label="Delete comment"
-                            loading={deletingCommentId === comment.comment_id}
+                            loading={deletingCommentId === comment.id}
                             onClick={() =>
-                              handleDeleteComment(comment.comment_id)
+                              handleDeleteComment(comment.id)
                             }
                             className="hover:text-red-600"
                           >
@@ -321,16 +321,16 @@ const PostDetailModal = () => {
                         variant="icon"
                         size="sm"
                         aria-label={
-                          likedComments.has(comment.comment_id ?? i)
+                          likedComments.has(comment.id ?? i)
                             ? "Unlike comment"
                             : "Like comment"
                         }
                         onClick={() =>
-                          handleToggleCommentLike(comment.comment_id ?? i)
+                          handleToggleCommentLike(comment.id ?? i)
                         }
                         className="hover:text-gray-700"
                       >
-                        {likedComments.has(comment.comment_id ?? i) ? (
+                        {likedComments.has(comment.id ?? i) ? (
                           <FaHeart className="text-red-500" />
                         ) : (
                           <FaRegHeart />
@@ -377,8 +377,12 @@ const PostDetailModal = () => {
                   className="bg-transparent text-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400 outline-none w-full rounded px-1.5 py-1 focus-visible:ring-2 focus-visible:ring-blue-500/50"
                   id="comment"
                   aria-label="Add comment input"
-                  {...register("comment_text", {
+                  {...register("body", {
                     validate: (val) => Boolean(val?.trim()),
+                    maxLength: {
+                      value: 1000,
+                      message: "Comment must be at most 1000 characters",
+                    },
                   })}
                 />
                 <Button

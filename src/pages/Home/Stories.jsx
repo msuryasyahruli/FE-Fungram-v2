@@ -22,8 +22,8 @@ const Stories = () => {
       if (!map.has(story.user_id)) {
         map.set(story.user_id, {
           user_id: story.user_id,
-          user_nickname: story.user_nickname,
-          user_photo: story.user_photo,
+          username: story.username,
+          avatar_url: story.avatar_url,
           is_verified_badge: story.is_verified_badge,
           stories: [],
         });
@@ -72,9 +72,9 @@ const Stories = () => {
               }}
             >
               <Avatar
-                src={currentUser?.user_photo}
+                src={currentUser?.avatar_url}
                 size={56}
-                alt={currentUser?.user_nickname || "Your story"}
+                alt={currentUser?.username || "Your story"}
               />
             </Button>
             {!hasOwnStory && (
@@ -138,7 +138,7 @@ const Stories = () => {
                   >
                     <Button
                       variant="icon"
-                      aria-label={`View ${group.user_nickname} story`}
+                      aria-label={`View ${group.username} story`}
                       onClick={() => setViewerIndex(idx)}
                       sx={{
                         p: 0,
@@ -147,13 +147,13 @@ const Stories = () => {
                       }}
                     >
                       <Avatar
-                        src={group.user_photo}
+                        src={group.avatar_url}
                         size={56}
-                        alt={group.user_nickname}
+                        alt={group.username}
                       />
                     </Button>
                     <span className="w-full truncate text-center text-xs text-gray-700 dark:text-gray-300">
-                      {group.user_nickname}
+                      {group.username}
                     </span>
                   </div>
                 );

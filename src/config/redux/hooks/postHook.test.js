@@ -7,11 +7,11 @@ describe("usePaginatedPosts", () => {
     const fetchPage = vi
       .fn()
       .mockResolvedValueOnce({
-        posts: [{ post_id: "p1" }, { post_id: "p2" }],
+        posts: [{ id: "p1" }, { id: "p2" }],
         pagination: { currentPage: 1, totalPage: 2, totalData: 3 },
       })
       .mockResolvedValueOnce({
-        posts: [{ post_id: "p2" }, { post_id: "p3" }],
+        posts: [{ id: "p2" }, { id: "p3" }],
         pagination: { currentPage: 2, totalPage: 2, totalData: 3 },
       });
 
@@ -25,8 +25,8 @@ describe("usePaginatedPosts", () => {
 
     expect(fetchPage).toHaveBeenCalledWith({ page: 1, limit: 2 });
     expect(result.current.posts).toEqual([
-      { post_id: "p1" },
-      { post_id: "p2" },
+      { id: "p1" },
+      { id: "p2" },
     ]);
     expect(result.current.hasMore).toBe(true);
 
@@ -36,9 +36,9 @@ describe("usePaginatedPosts", () => {
 
     expect(fetchPage).toHaveBeenCalledWith({ page: 2, limit: 2 });
     expect(result.current.posts).toEqual([
-      { post_id: "p1" },
-      { post_id: "p2" },
-      { post_id: "p3" },
+      { id: "p1" },
+      { id: "p2" },
+      { id: "p3" },
     ]);
     expect(result.current.hasMore).toBe(false);
 
@@ -53,7 +53,7 @@ describe("usePaginatedPosts", () => {
       .fn()
       .mockRejectedValueOnce(new Error("Network error"))
       .mockResolvedValueOnce({
-        posts: [{ post_id: "p1" }],
+        posts: [{ id: "p1" }],
         pagination: { currentPage: 1, totalPage: 1, totalData: 1 },
       });
 
@@ -73,7 +73,7 @@ describe("usePaginatedPosts", () => {
     });
 
     expect(result.current.isError).toBe(false);
-    expect(result.current.posts).toEqual([{ post_id: "p1" }]);
+    expect(result.current.posts).toEqual([{ id: "p1" }]);
     expect(result.current.hasMore).toBe(false);
   });
 });

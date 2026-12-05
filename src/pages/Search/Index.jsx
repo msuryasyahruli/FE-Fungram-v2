@@ -31,7 +31,7 @@ const Index = ({ showAllUsers = true }) => {
   const { getState, toggle } = useFollowToggle();
 
   const discoverUsers = allUsers.filter(
-    (item) => item?.user_id && item.user_id !== currentUserId,
+    (item) => item?.id && item.id !== currentUserId,
   );
   const items = hasQuery ? results : discoverUsers;
   const isLoading = hasQuery ? searchLoading : allUsersLoading;
@@ -91,20 +91,20 @@ const Index = ({ showAllUsers = true }) => {
                 </p>
               ) : (
                 items.map((item, id) => {
-                  const isSelf = item.user_id === currentUserId;
+                  const isSelf = item.id === currentUserId;
                   const { following } = getState(
-                    item.user_id,
+                    item.id,
                     item.is_following,
                   );
                   return (
                     <UserRow
-                      key={item.user_id ?? item.user_nickname ?? id}
+                      key={item.id ?? item.username ?? id}
                       user={item}
                       avatarSize={40}
                       className="px-3.5 py-2.5 transition-colors hover:bg-gray-50 dark:hover:bg-[#232730]"
                       showFollowButton={!hasQuery && !isSelf}
                       isFollowing={following}
-                      onToggleFollow={(u) => toggle(u.user_id, u.is_following)}
+                      onToggleFollow={(u) => toggle(u.id, u.is_following)}
                     />
                   );
                 })

@@ -15,7 +15,7 @@ import { formatRelativeTime } from "../../utils/formatTime";
 const Card = ({ post, onDeleted }) => {
   const location = useLocation();
   const dispatch = useDispatch();
-  const isOwner = post.user_nickname === getUserNick();
+  const isOwner = post.username === getUserNick();
 
   const {
     likesCount,
@@ -25,7 +25,7 @@ const Card = ({ post, onDeleted }) => {
     handleToggleSave,
     handleSharePost,
   } = usePostInteractions({
-    postId: post.post_id,
+    postId: post.id,
     initialLikesCount: post.likes_count,
     initialIsLiked: post.is_liked,
     initialIsSaved: post.is_saved,
@@ -42,17 +42,17 @@ const Card = ({ post, onDeleted }) => {
     <article className="py-3">
       <div className="flex pb-2 justify-between items-center 2sm:px-2">
         <Link
-          to={`/${post.user_nickname}`}
+          to={`/${post.username}`}
           className="flex items-center min-w-0"
         >
           <Avatar
-            src={post.user_photo}
+            src={post.avatar_url}
             size="md"
-            alt={post.user_nickname || "profilePic"}
+            alt={post.username || "profilePic"}
           />
           <div className="px-2 min-w-0">
             <div className="flex items-center gap-1 font-semibold text-sm">
-              <span className="truncate">{post.user_nickname}</span>
+              <span className="truncate">{post.username}</span>
               {post.is_verified_badge && (
                 <FaCircleCheck
                   className="flex-shrink-0 text-blue-500 text-xs"
@@ -69,7 +69,7 @@ const Card = ({ post, onDeleted }) => {
         </Link>
         <div className="text-xl">
           <MenuPost
-            id={post.post_id}
+            id={post.id}
             isOwner={isOwner}
             onDeleted={onDeleted || (() => dispatch(getPosts({ page: 1, limit: 5 })))}
           />
@@ -93,7 +93,7 @@ const Card = ({ post, onDeleted }) => {
           <Button
             variant="icon"
             component={Link}
-            to={`/p/${post.post_id}`}
+            to={`/p/${post.id}`}
             state={{ background: location }}
             aria-label="Comments"
             className="text-xl text-gray-900 transition-transform hover:text-gray-500 active:scale-95 dark:text-gray-100 dark:hover:text-gray-300"
@@ -107,19 +107,19 @@ const Card = ({ post, onDeleted }) => {
         <p className="w-fit font-semibold">
           {likesCount} {likesCount === 1 ? "like" : "likes"}
         </p>
-        {post.post_captions && (
+        {post.caption && (
           <p className="font-normal whitespace-pre-line break-words">
             <Link
-              to={`/${post.user_nickname}`}
+              to={`/${post.username}`}
               className="leading-tight font-semibold hover:underline"
             >
-              {post.user_nickname}{" "}
+              {post.username}{" "}
             </Link>
-            {post.post_captions}
+            {post.caption}
           </p>
         )}
         <Link
-          to={`/p/${post.post_id}`}
+          to={`/p/${post.id}`}
           state={{ background: location }}
           className="inline-block font-normal text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200"
         >

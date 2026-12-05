@@ -85,7 +85,7 @@ export const getUserPosts = (userId) => {
 
 export const createPost = (payload, photos) => {
   const formData = new FormData();
-  formData.append("post_captions", payload.post_captions || "");
+  formData.append("caption", payload.caption || "");
 
   const files = Array.isArray(photos)
     ? photos

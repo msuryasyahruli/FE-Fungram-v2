@@ -37,7 +37,7 @@ const Index = () => {
     isError: userError,
   } = useUser(refetchKey, isOwner ? undefined : userNick);
 
-  const targetUserId = isOwner ? getUserId() : user?.user_id;
+  const targetUserId = isOwner ? getUserId() : user?.id;
   const { userPosts: postByUser, isLoading: postsLoading } = useUserPosts(
     targetUserId,
     refetchKey,

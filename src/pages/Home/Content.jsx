@@ -39,7 +39,7 @@ const Content = () => {
             {posts.map((post, index) => (
               <Card
                 post={post}
-                key={post.post_id ?? index}
+                key={post.id ?? index}
                 onDeleted={retry}
               />
             ))}

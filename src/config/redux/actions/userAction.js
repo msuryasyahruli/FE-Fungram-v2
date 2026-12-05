@@ -134,7 +134,7 @@ export const updateUser = (id, payload = {}, photoFile = null) => {
         formData.append(key, value);
       }
     });
-    formData.append("user_photo", photoFile);
+    formData.append("avatar_url", photoFile);
     body = formData;
   }
 

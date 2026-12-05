@@ -11,7 +11,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { TextField } from "@mui/material";
-import { getUserId } from "../../config/storage";
+import { getUserId, setStorage } from "../../config/storage";
 import { useTheme } from "../../config/theme";
 import { useUser } from "../../config/redux/hooks";
 import {
@@ -24,6 +24,10 @@ import Button from "../../components/Button/Button";
 import Form from "../../components/Form/Form";
 import { alertModal, confirmModal } from "../../components/Modal/AlertModal";
 import { validateImageFile } from "../../utils/imageValidation";
+import {
+  DISPLAY_NAME_RULES,
+  USERNAME_RULES,
+} from "../../utils/validationRules";
 
 const MAX_BIO_LENGTH = 150;
 
@@ -41,9 +45,9 @@ const Index = () => {
 
   const methods = useForm({
     defaultValues: {
-      user_nickname: "",
-      user_fullname: "",
-      user_bio: "",
+      username: "",
+      display_name: "",
+      bio: "",
     },
     mode: "onTouched",
   });
@@ -55,14 +59,14 @@ const Index = () => {
     formState: { errors, isSubmitting, isDirty },
   } = methods;
 
-  const bioValue = watch("user_bio") || "";
+  const bioValue = watch("bio") || "";
 
   useEffect(() => {
-    if (user?.user_nickname || user?.user_fullname || user?.user_bio) {
+    if (user?.username || user?.display_name || user?.bio) {
       reset({
-        user_nickname: user.user_nickname || "",
-        user_fullname: user.user_fullname || "",
-        user_bio: user.user_bio || "",
+        username: user.username || "",
+        display_name: user.display_name || "",
+        bio: user.bio || "",
       });
     }
   }, [user, reset]);
@@ -107,9 +111,9 @@ const Index = () => {
   const handleDiscard = () => {
     handleClearPhoto();
     reset({
-      user_nickname: user?.user_nickname || "",
-      user_fullname: user?.user_fullname || "",
-      user_bio: user?.user_bio || "",
+      username: user?.username || "",
+      display_name: user?.display_name || "",
+      bio: user?.bio || "",
     });
   };
 
@@ -119,13 +123,12 @@ const Index = () => {
     if (updated) {
       handleClearPhoto();
       reset({
-        user_nickname: updated.user_nickname || "",
-        user_fullname: updated.user_fullname || "",
-        user_bio: updated.user_bio || "",
+        username: updated.username || "",
+        display_name: updated.display_name || "",
+        bio: updated.bio || "",
       });
-      if (updated.user_nickname) {
-        localStorage.setItem("userNick", updated.user_nickname);
-        window.dispatchEvent(new Event("authchange"));
+      if (updated) {
+        setStorage(updated);
       }
       dispatch(getUser());
     }
@@ -190,12 +193,12 @@ const Index = () => {
           <section className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-gray-100 p-5 md:p-4 dark:bg-[#181b21]">
             <div className="flex min-w-0 items-center gap-4">
               <Avatar
-                src={photoPreview || user?.user_photo}
+                src={photoPreview || user?.avatar_url}
                 size={64}
-                alt={user?.user_nickname || "profile"}
+                alt={user?.username || "profile"}
               />
               <div className="min-w-0">
-                {userLoading && !user?.user_nickname ? (
+                {userLoading && !user?.username ? (
                   <div
                     role="status"
                     aria-label="Loading profile"
@@ -207,10 +210,10 @@ const Index = () => {
                 ) : (
                   <>
                     <p className="truncate text-base font-semibold text-gray-900 dark:text-gray-100">
-                      {user?.user_nickname || "Account"}
+                      {user?.username || "Account"}
                     </p>
                     <p className="truncate text-sm text-gray-600 dark:text-gray-400">
-                      {user?.user_fullname || user?.user_email || ""}
+                      {user?.display_name || user?.email || ""}
                     </p>
                   </>
                 )}
@@ -259,19 +262,9 @@ const Index = () => {
                 fullWidth
                 size="small"
                 InputLabelProps={{ shrink: true }}
-                error={Boolean(errors.user_nickname)}
-                helperText={errors.user_nickname?.message}
-                {...register("user_nickname", {
-                  required: "Username is required",
-                  minLength: {
-                    value: 3,
-                    message: "Username must be at least 3 characters",
-                  },
-                  maxLength: {
-                    value: 16,
-                    message: "Username must be at most 16 characters",
-                  },
-                })}
+                error={Boolean(errors.username)}
+                helperText={errors.username?.message}
+                {...register("username", USERNAME_RULES)}
               />
 
               <TextField
@@ -280,18 +273,16 @@ const Index = () => {
                 fullWidth
                 size="small"
                 InputLabelProps={{ shrink: true }}
-                error={Boolean(errors.user_fullname)}
-                helperText={errors.user_fullname?.message}
-                {...register("user_fullname", {
-                  required: "Fullname is required",
-                })}
+                error={Boolean(errors.display_name)}
+                helperText={errors.display_name?.message}
+                {...register("display_name", DISPLAY_NAME_RULES)}
               />
 
-              {user?.user_email && (
+              {user?.email && (
                 <TextField
                   id="setting-email"
                   label="Email"
-                  value={user.user_email}
+                  value={user.email}
                   fullWidth
                   size="small"
                   disabled
@@ -309,7 +300,7 @@ const Index = () => {
                   size="small"
                   inputProps={{ maxLength: MAX_BIO_LENGTH }}
                   InputLabelProps={{ shrink: true }}
-                  {...register("user_bio")}
+                  {...register("bio")}
                 />
                 <p className="mt-1 text-right text-xs text-gray-600 dark:text-gray-400">
                   {bioValue.length} / {MAX_BIO_LENGTH}

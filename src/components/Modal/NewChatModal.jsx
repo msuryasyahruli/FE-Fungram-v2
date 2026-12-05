@@ -63,23 +63,23 @@ const NewChatModal = ({ open, onClose, onSelectUser }) => {
             <div className="space-y-1">
               {results.map((u) => (
                 <Button
-                  key={u.user_id}
+                  key={u.id}
                   variant="secondary"
                   size="sm"
                   fullWidth
                   onClick={() => onSelectUser?.(u)}
                   leftIcon={
                     <Avatar
-                      src={u.user_photo}
+                      src={u.avatar_url}
                       size={32}
-                      alt={u.user_nickname}
+                      alt={u.username}
                     />
                   }
                   sx={{ justifyContent: "flex-start" }}
                 >
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span className="truncate font-semibold">
-                      {u.user_nickname}
+                      {u.username}
                     </span>
                     {u.is_verified_badge && (
                       <FaCircleCheck
@@ -87,9 +87,9 @@ const NewChatModal = ({ open, onClose, onSelectUser }) => {
                         aria-label="Verified"
                       />
                     )}
-                    {u.user_fullname && (
+                    {u.display_name && (
                       <span className="truncate text-xs font-normal text-gray-500 dark:text-gray-400">
-                        {u.user_fullname}
+                        {u.display_name}
                       </span>
                     )}
                   </span>

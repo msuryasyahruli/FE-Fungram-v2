@@ -34,7 +34,7 @@ export function useUserSearch({
           const items = Array.isArray(list) ? list : [];
           setResults(
             excludeUserId
-              ? items.filter((u) => u.user_id !== excludeUserId)
+              ? items.filter((u) => u.id !== excludeUserId)
               : items,
           );
         })

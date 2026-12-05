@@ -1,5 +1,6 @@
 import {
   clearStorage,
+  getUserNick,
   hasValidSession,
   isTokenValid,
   setStorage,
@@ -37,11 +38,13 @@ describe("storage JWT & session validation", () => {
     setStorage({
       token: expiredAccess,
       refreshToken: validRefresh,
-      user_id: "u1",
-      user_nickname: "alice",
+      id: "u1",
+      username: "alice",
     });
 
     expect(hasValidSession()).toBe(true);
+    setStorage({ username: "bob" });
+    expect(getUserNick()).toBe("bob");
     clearStorage();
     expect(hasValidSession()).toBe(false);
   });

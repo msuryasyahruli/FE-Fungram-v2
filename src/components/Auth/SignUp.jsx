@@ -4,16 +4,22 @@ import { useForm } from "react-hook-form";
 import { registerUser } from "../../config/redux/actions/userAction";
 import AuthLayout from "./AuthLayout";
 import FormInput from "../Form/FormInput";
+import {
+  DISPLAY_NAME_RULES,
+  EMAIL_RULES,
+  PASSWORD_SIGNUP_RULES,
+  USERNAME_RULES,
+} from "../../utils/validationRules";
 
 const SignUp = () => {
   const navigate = useNavigate();
 
   const methods = useForm({
     defaultValues: {
-      user_email: "",
-      user_fullname: "",
-      user_nickname: "",
-      user_password: "",
+      email: "",
+      display_name: "",
+      username: "",
+      password: "",
     },
     mode: "onTouched",
   });
@@ -39,56 +45,36 @@ const SignUp = () => {
       footerLinkTo="/login"
     >
       <FormInput
-        name="user_email"
+        name="email"
         label="Email"
         type="email"
         placeholder="email@example.com"
         autoComplete="email"
-        rules={{
-          required: "Email is required",
-          pattern: {
-            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Invalid email address",
-          },
-        }}
+        rules={EMAIL_RULES}
       />
       <FormInput
-        name="user_fullname"
+        name="display_name"
         label="Fullname"
         type="text"
         placeholder="Your name"
         autoComplete="name"
-        rules={{
-          required: "Fullname is required",
-        }}
+        rules={DISPLAY_NAME_RULES}
       />
       <FormInput
-        name="user_nickname"
+        name="username"
         label="Username"
         type="text"
         placeholder="Choose a username"
         autoComplete="username"
-        rules={{
-          required: "Username is required",
-          minLength: {
-            value: 3,
-            message: "Username must be at least 3 characters",
-          },
-        }}
+        rules={USERNAME_RULES}
       />
       <FormInput
-        name="user_password"
+        name="password"
         label="Password"
         type="password"
         placeholder="At least 6 characters"
         autoComplete="new-password"
-        rules={{
-          required: "Password is required",
-          minLength: {
-            value: 6,
-            message: "Password must be at least 6 characters",
-          },
-        }}
+        rules={PASSWORD_SIGNUP_RULES}
       />
     </AuthLayout>
   );

@@ -14,17 +14,17 @@ const UserRow = ({
 }) => (
   <div className={`flex items-center justify-between gap-3 ${className}`}>
     <Link
-      to={`/${user.user_nickname}`}
+      to={`/${user.username}`}
       className="flex min-w-0 flex-1 items-center gap-2.5"
     >
       <Avatar
-        src={user.user_photo}
+        src={user.avatar_url}
         size={avatarSize}
-        alt={user.user_nickname || "profilePic"}
+        alt={user.username || "profilePic"}
       />
       <div className="min-w-0">
         <p className="flex items-center gap-1 truncate text-sm font-semibold text-gray-900 dark:text-gray-100">
-          <span className="truncate">{user.user_nickname}</span>
+          <span className="truncate">{user.username}</span>
           {user.is_verified_badge && (
             <FaCircleCheck
               className="flex-shrink-0 text-xs text-blue-500"
@@ -32,9 +32,9 @@ const UserRow = ({
             />
           )}
         </p>
-        {user.user_fullname && (
+        {user.display_name && (
           <p className="truncate text-xs text-gray-600 dark:text-gray-400">
-            {user.user_fullname}
+            {user.display_name}
           </p>
         )}
       </div>

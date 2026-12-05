@@ -134,7 +134,7 @@ const StoryViewerModal = ({
       ref={modalRef}
       open={open}
       onClose={onClose}
-      ariaLabel={`${activeGroup.user_nickname} story`}
+      ariaLabel={`${activeGroup.username} story`}
       showCloseButton={false}
       contentClassName="relative flex h-[88svh] w-full max-w-[420px] flex-col rounded-lg bg-black text-white md:h-full md:max-w-none md:rounded-none md:pt-[env(safe-area-inset-top)] md:pb-[env(safe-area-inset-bottom)]"
     >
@@ -166,18 +166,18 @@ const StoryViewerModal = ({
 
         <div className="flex items-center justify-between gap-2">
           <Link
-            to={`/${activeGroup.user_nickname}`}
+            to={`/${activeGroup.username}`}
             onClick={onClose}
             className="flex min-w-0 items-center gap-2"
           >
             <Avatar
-              src={activeGroup.user_photo}
+              src={activeGroup.avatar_url}
               size={34}
-              alt={activeGroup.user_nickname}
+              alt={activeGroup.username}
             />
             <div className="flex min-w-0 items-center gap-1.5 text-sm">
               <span className="truncate font-semibold text-white">
-                {activeGroup.user_nickname}
+                {activeGroup.username}
               </span>
               {activeGroup.is_verified_badge && (
                 <FaCircleCheck
@@ -235,7 +235,7 @@ const StoryViewerModal = ({
         <img
           ref={storyImgRef}
           src={activeStory.story_image}
-          alt={activeStory.story_caption || `${activeGroup.user_nickname} story`}
+          alt={activeStory.story_caption || `${activeGroup.username} story`}
           width={420}
           height={740}
           onLoad={() => setImageLoaded(true)}

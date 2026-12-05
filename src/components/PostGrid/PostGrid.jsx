@@ -42,14 +42,14 @@ const PostGrid = ({
           const isMulti = (post.post_images?.length || 0) > 1;
           return (
             <Link
-              key={post.post_id ?? index}
-              to={`/p/${post.post_id}`}
+              key={post.id ?? index}
+              to={`/p/${post.id}`}
               state={{ background: location }}
               className="relative block aspect-square overflow-hidden bg-black/5"
             >
               <img
                 src={thumb}
-                alt={post.post_captions || "Post thumbnail"}
+                alt={post.caption || "Post thumbnail"}
                 loading="lazy"
                 className="w-full h-full object-cover"
               />

@@ -13,8 +13,8 @@ describe("useUserSearch", () => {
 
   it("debounces queries and filters out excludeUserId", async () => {
     const searchFn = vi.fn().mockResolvedValue([
-      { user_id: "me", user_nickname: "jane" },
-      { user_id: "u2", user_nickname: "jhon" },
+      { id: "me", username: "jane" },
+      { id: "u2", username: "jhon" },
     ]);
 
     const { result } = renderHook(() =>
@@ -34,13 +34,13 @@ describe("useUserSearch", () => {
 
     expect(searchFn).toHaveBeenCalledWith("jh");
     expect(result.current.results).toEqual([
-      { user_id: "u2", user_nickname: "jhon" },
+      { id: "u2", username: "jhon" },
     ]);
   });
 
   it("clears results immediately when query is emptied", async () => {
     const searchFn = vi.fn().mockResolvedValue([
-      { user_id: "u2", user_nickname: "jhon" },
+      { id: "u2", username: "jhon" },
     ]);
 
     const { result } = renderHook(() =>

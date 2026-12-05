@@ -60,19 +60,19 @@ const FollowListModal = ({ open, title, fetcher, onClose }) => {
           <div className="space-y-2">
             {users.map((u) => (
               <Link
-                key={u.user_id || u.user_nickname}
-                to={`/${u.user_nickname}`}
+                key={u.id || u.username}
+                to={`/${u.username}`}
                 onClick={onClose}
                 className="flex items-center gap-3 rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-800"
               >
                 <Avatar
-                  src={u.user_photo}
+                  src={u.avatar_url}
                   size={40}
-                  alt={u.user_nickname}
+                  alt={u.username}
                 />
                 <div className="min-w-0">
                   <p className="flex items-center gap-1 truncate text-sm font-semibold text-gray-900 dark:text-gray-100">
-                    <span className="truncate">{u.user_nickname}</span>
+                    <span className="truncate">{u.username}</span>
                     {u.is_verified_badge && (
                       <FaCircleCheck
                         className="flex-shrink-0 text-xs text-blue-500"
@@ -80,9 +80,9 @@ const FollowListModal = ({ open, title, fetcher, onClose }) => {
                       />
                     )}
                   </p>
-                  {u.user_fullname && (
+                  {u.display_name && (
                     <p className="truncate text-xs text-gray-600 dark:text-gray-400">
-                      {u.user_fullname}
+                      {u.display_name}
                     </p>
                   )}
                 </div>

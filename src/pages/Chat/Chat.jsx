@@ -19,6 +19,7 @@ import {
   useChat,
 } from "../../hooks/useChat";
 import { formatRelativeTime } from "../../utils/formatTime";
+import { MESSAGE_BODY_RULES } from "../../utils/validationRules";
 
 const Chat = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -55,7 +56,7 @@ const Chat = () => {
 
   const handleStartConversation = async (targetUser) => {
     setNewChatOpen(false);
-    const conv = await startConversation(targetUser.user_id);
+    const conv = await startConversation(targetUser.id);
     if (conv?.id) {
       setSearchParams({ c: conv.id });
     }
@@ -300,10 +301,9 @@ const Chat = () => {
                   type="text"
                   placeholder="Message..."
                   aria-label="Message input"
+                  maxLength={4000}
                   className="min-h-[44px] w-full rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm md:text-base text-gray-900 outline-none focus:border-[#0095F6] dark:border-gray-700 dark:bg-[#14171d] dark:text-gray-100 dark:placeholder:text-gray-400"
-                  {...register("body", {
-                    validate: (val) => Boolean(val?.trim()),
-                  })}
+                  {...register("body", MESSAGE_BODY_RULES)}
                 />
                 <Button
                   type="submit"

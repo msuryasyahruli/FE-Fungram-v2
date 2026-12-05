@@ -46,11 +46,11 @@ export const useUserPosts = (userId, refetch) => {
 };
 
 function mergePostsById(prev, incoming) {
-  const seen = new Set(prev.map((p) => p.post_id));
+  const seen = new Set(prev.map((p) => p.id));
   const next = [...prev];
   for (const item of incoming) {
-    if (item?.post_id && seen.has(item.post_id)) continue;
-    if (item?.post_id) seen.add(item.post_id);
+    if (item?.id && seen.has(item.id)) continue;
+    if (item?.id) seen.add(item.id);
     next.push(item);
   }
   return next;

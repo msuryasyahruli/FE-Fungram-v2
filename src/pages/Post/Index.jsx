@@ -19,11 +19,11 @@ const MAX_CAPTION_LENGTH = 2200;
 const Index = () => {
   const navigate = useNavigate();
   const { data: user } = useUser();
-  const displayNick = user?.user_nickname || getUserNick();
+  const displayNick = user?.username || getUserNick();
 
   const methods = useForm({
     defaultValues: {
-      post_captions: "",
+      caption: "",
     },
   });
 
@@ -32,7 +32,7 @@ const Index = () => {
     reset,
     formState: { isSubmitting },
   } = methods;
-  const captionValue = watch("post_captions") || "";
+  const captionValue = watch("caption") || "";
 
   const [items, setItems] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -273,7 +273,7 @@ const Index = () => {
             <div>
               <div className="mb-3 flex items-center gap-2.5">
                 <Avatar
-                  src={user?.user_photo}
+                  src={user?.avatar_url}
                   size="sm"
                   alt={displayNick || "profile"}
                 />
@@ -284,7 +284,7 @@ const Index = () => {
 
               <FormInput
                 as="textarea"
-                name="post_captions"
+                name="caption"
                 id="captions"
                 placeholder="Write a caption..."
                 rows={6}

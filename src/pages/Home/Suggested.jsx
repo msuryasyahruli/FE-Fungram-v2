@@ -16,7 +16,7 @@ const Suggested = () => {
   const { getState, toggle } = useFollowToggle();
 
   const suggestedUsers = allUsers
-    .filter((item) => item?.user_id !== currentUserId)
+    .filter((item) => item?.id !== currentUserId)
     .slice(-5)
     .reverse();
 
@@ -36,18 +36,18 @@ const Suggested = () => {
           </div>
         ) : (
           <Link
-            to={user.user_nickname ? `/${user.user_nickname}` : "/setting"}
+            to={user.username ? `/${user.username}` : "/setting"}
             className="flex items-center"
           >
             <Avatar
-              src={user.user_photo}
+              src={user.avatar_url}
               size="lg"
-              alt={user.user_nickname || "profilePic"}
+              alt={user.username || "profilePic"}
             />
             <div className="px-2">
-              <p className="font-semibold">{user.user_nickname}</p>
+              <p className="font-semibold">{user.username}</p>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                {user.user_fullname}
+                {user.display_name}
               </p>
             </div>
           </Link>
@@ -75,14 +75,14 @@ const Suggested = () => {
         <SuggestedSection />
       ) : (
         suggestedUsers.map((item, index) => {
-          const { following } = getState(item.user_id, item.is_following);
+          const { following } = getState(item.id, item.is_following);
           return (
             <UserRow
-              key={item.user_id ?? item.user_nickname ?? index}
+              key={item.id ?? item.username ?? index}
               user={item}
               avatarSize="lg"
               isFollowing={following}
-              onToggleFollow={(u) => toggle(u.user_id, u.is_following)}
+              onToggleFollow={(u) => toggle(u.id, u.is_following)}
             />
           );
         })

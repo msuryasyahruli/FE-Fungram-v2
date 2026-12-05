@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { loginUser } from "../../config/redux/actions/userAction";
 import AuthLayout from "./AuthLayout";
 import FormInput from "../Form/FormInput";
+import { EMAIL_RULES } from "../../utils/validationRules";
 
 const SignIn = () => {
   const navigate = useNavigate();
@@ -12,8 +13,8 @@ const SignIn = () => {
 
   const methods = useForm({
     defaultValues: {
-      user_email: "",
-      user_password: "",
+      email: "",
+      password: "",
     },
     mode: "onTouched",
   });
@@ -39,21 +40,15 @@ const SignIn = () => {
       footerLinkTo="/register"
     >
       <FormInput
-        name="user_email"
+        name="email"
         label="Email"
         type="email"
         placeholder="email@example.com"
         autoComplete="email"
-        rules={{
-          required: "Email is required",
-          pattern: {
-            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Invalid email address",
-          },
-        }}
+        rules={EMAIL_RULES}
       />
       <FormInput
-        name="user_password"
+        name="password"
         label="Password"
         type="password"
         placeholder="Enter your password"

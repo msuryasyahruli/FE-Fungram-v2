@@ -20,7 +20,7 @@ const ProfileHeader = ({
   onOpenFollowing,
 }) => {
   const navigate = useNavigate();
-  const displayNick = nickname || user.user_nickname;
+  const displayNick = nickname || user.username;
 
   const openSettings = () => {
     navigate("/setting");
@@ -84,7 +84,7 @@ const ProfileHeader = ({
       <div className="h-fit grid minsm:grid-cols-3 sm:flex sm:items-center sm:gap-3 sm:px-4 sm:py-3">
         <div className="minmd:w-full h-fit flex flex-shrink-0 justify-center minsm:col-span-1">
           <Avatar
-            src={user.user_photo}
+            src={user.avatar_url}
             alt={displayNick || "profile"}
             onClick={isOwner ? openSettings : undefined}
             className={`!w-36 !h-36 sm:!w-20 sm:!h-20 ${
@@ -161,9 +161,9 @@ const ProfileHeader = ({
               </Button>
             </div>
             <div>
-              <p className="font-medium">{user.user_fullname}</p>
+              <p className="font-medium">{user.display_name}</p>
               <p className="whitespace-pre-line text-sm text-gray-700 dark:text-gray-300">
-                {user.user_bio}
+                {user.bio}
               </p>
             </div>
           </div>
@@ -172,9 +172,9 @@ const ProfileHeader = ({
 
       <div className="minsm:hidden">
         <div className="px-4 pb-2">
-          <p className="font-medium">{user.user_fullname}</p>
+          <p className="font-medium">{user.display_name}</p>
           <p className="whitespace-pre-line text-sm text-gray-700 dark:text-gray-300">
-            {user.user_bio}
+            {user.bio}
           </p>
         </div>
         <div className="grid grid-cols-3 py-2 border-y border-gray-200 dark:border-gray-800 text-center">
