@@ -25,6 +25,7 @@ import Avatar from "../Avatar/Avatar";
 import MenuPost from "../Menu/MenuPost";
 import PostActionBar from "../PostActions/PostActionBar";
 import Form from "../Form/Form";
+import Spinner from "../Spinner/Spinner";
 
 const PostDetailModal = () => {
   const { postId } = useParams();
@@ -126,7 +127,10 @@ const PostDetailModal = () => {
     }
   };
 
+  const [deletingCommentId, setDeletingCommentId] = useState(null);
+
   const handleDeleteComment = async (commentId) => {
+    if (deletingCommentId) return;
     const confirmed = await confirmModal({
       target: dialogRef.current || undefined,
       title: "Delete comment?",
@@ -134,9 +138,14 @@ const PostDetailModal = () => {
     });
     if (!confirmed) return;
 
-    const deleted = await deleteComment(commentId);
-    if (deleted) {
-      setCommentRefetch((n) => n + 1);
+    setDeletingCommentId(commentId);
+    try {
+      const deleted = await deleteComment(commentId);
+      if (deleted) {
+        setCommentRefetch((n) => n + 1);
+      }
+    } finally {
+      setDeletingCommentId(null);
     }
   };
 
@@ -149,8 +158,25 @@ const PostDetailModal = () => {
       contentClassName="h-5/6 minmd:rounded-lg flex md:w-full md:h-full mx-16 md:mx-0 max-w-5xl w-full"
     >
       {postLoading && !post ? (
-        <div className="w-full flex items-center justify-center">
-          <p className="text-gray-500">Loading post...</p>
+        <div
+          role="status"
+          aria-label="Loading post"
+          className="flex h-full w-full flex-1 animate-pulse flex-col minmd:flex-row"
+        >
+          <div className="flex-1 bg-gray-200 dark:bg-gray-800 md:max-h-[42svh]" />
+          <div className="flex w-full flex-col gap-4 border-gray-200 p-4 dark:border-gray-800 minmd:w-[448px] minmd:border-s">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-800" />
+              <div className="h-4 w-32 rounded bg-gray-200 dark:bg-gray-800" />
+            </div>
+            <div className="flex flex-1 flex-col gap-3 pt-2">
+              <div className="h-3.5 w-3/4 rounded bg-gray-200 dark:bg-gray-800" />
+              <div className="h-3.5 w-1/2 rounded bg-gray-200 dark:bg-gray-800" />
+              <div className="mt-4 flex justify-center">
+                <Spinner size={24} />
+              </div>
+            </div>
+          </div>
         </div>
       ) : !post ? (
         <div className="w-full flex flex-col items-center justify-center gap-4">
@@ -244,9 +270,13 @@ const PostDetailModal = () => {
 
             {comments.length === 0 ? (
               <div className="flex min-h-[140px] w-full flex-1 items-center justify-center bg-gray-50 dark:bg-[#11141a]">
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {commentsLoading ? "Loading comments..." : "No comments yet."}
-                </p>
+                {commentsLoading ? (
+                  <Spinner size={22} />
+                ) : (
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    No comments yet.
+                  </p>
+                )}
               </div>
             ) : (
               <div className="min-h-[140px] flex-1 overflow-auto overscroll-contain bg-gray-50 dark:bg-[#11141a]">
@@ -278,6 +308,7 @@ const PostDetailModal = () => {
                             variant="icon"
                             size="sm"
                             aria-label="Delete comment"
+                            loading={deletingCommentId === comment.comment_id}
                             onClick={() =>
                               handleDeleteComment(comment.comment_id)
                             }

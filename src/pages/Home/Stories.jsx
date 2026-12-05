@@ -52,7 +52,7 @@ const Stories = () => {
       aria-label="Stories"
       className="my-3 w-full max-w-[500px] border-b border-gray-200 pb-3 dark:border-gray-800 2sm:px-2"
     >
-      <div className="flex items-start gap-3 overflow-x-auto py-1.5">
+      <div className="no-scrollbar flex items-start gap-3 overflow-x-auto py-1.5">
         <div className="flex w-16 flex-shrink-0 flex-col items-center gap-1">
           <div className="relative">
             <Button

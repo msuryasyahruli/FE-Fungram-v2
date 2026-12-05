@@ -12,7 +12,7 @@ import { getPosts } from "../../config/redux/actions/postAction";
 import { usePostInteractions } from "../../hooks/usePostInteractions";
 import { formatRelativeTime } from "../../utils/formatTime";
 
-const Card = ({ post }) => {
+const Card = ({ post, onDeleted }) => {
   const location = useLocation();
   const dispatch = useDispatch();
   const isOwner = post.user_nickname === getUserNick();
@@ -71,7 +71,7 @@ const Card = ({ post }) => {
           <MenuPost
             id={post.post_id}
             isOwner={isOwner}
-            onDeleted={() => dispatch(getPosts({ page: 1, limit: 5 }))}
+            onDeleted={onDeleted || (() => dispatch(getPosts({ page: 1, limit: 5 })))}
           />
         </div>
       </div>

@@ -12,6 +12,7 @@ import {
 import Modal from "./Modal";
 import Avatar from "../Avatar/Avatar";
 import Button from "../Button/Button";
+import Spinner from "../Spinner/Spinner";
 import { confirmModal } from "./AlertModal";
 import { deleteStory } from "../../config/redux/actions/storyAction";
 import { getUserId } from "../../config/storage";
@@ -27,10 +28,13 @@ const StoryViewerModal = ({
   onDeleted,
 }) => {
   const modalRef = useRef(null);
+  const storyImgRef = useRef(null);
   const currentUserId = getUserId();
 
   const [groupIndex, setGroupIndex] = useState(initialGroupIndex);
   const [storyIndex, setStoryIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const [isPaused, setIsPaused] = useState(() =>
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
@@ -45,6 +49,11 @@ const StoryViewerModal = ({
 
   const activeGroup = groups[groupIndex];
   const activeStory = activeGroup?.stories?.[storyIndex];
+
+  useEffect(() => {
+    if (!open || !activeStory?.story_id) return;
+    setImageLoaded(Boolean(storyImgRef.current?.complete));
+  }, [open, activeStory?.story_id]);
 
   const handleNext = useCallback(() => {
     if (!activeGroup) {
@@ -94,6 +103,7 @@ const StoryViewerModal = ({
     storyIndex < activeGroup.stories.length - 1;
 
   const handleDelete = async () => {
+    if (isDeleting) return;
     setIsPaused(true);
     const confirmed = await confirmModal({
       target: modalRef.current || undefined,
@@ -105,12 +115,17 @@ const StoryViewerModal = ({
       return;
     }
 
-    const deleted = await deleteStory(activeStory.story_id);
-    if (deleted) {
-      onDeleted?.();
-      onClose?.();
-    } else {
-      setIsPaused(false);
+    setIsDeleting(true);
+    try {
+      const deleted = await deleteStory(activeStory.story_id);
+      if (deleted) {
+        onDeleted?.();
+        onClose?.();
+      } else {
+        setIsPaused(false);
+      }
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -191,6 +206,7 @@ const StoryViewerModal = ({
                 variant="icon"
                 size="sm"
                 aria-label="Delete story"
+                loading={isDeleting}
                 onClick={handleDelete}
                 sx={{ color: "#ffffff", "&:hover": { color: "#f87171" } }}
               >
@@ -211,11 +227,19 @@ const StoryViewerModal = ({
       </div>
 
       <div className="relative flex flex-1 items-center justify-center bg-black">
+        {!imageLoaded && (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-white">
+            <Spinner size={28} />
+          </div>
+        )}
         <img
+          ref={storyImgRef}
           src={activeStory.story_image}
           alt={activeStory.story_caption || `${activeGroup.user_nickname} story`}
           width={420}
           height={740}
+          onLoad={() => setImageLoaded(true)}
+          onError={() => setImageLoaded(true)}
           className="max-h-full w-full object-contain"
         />
 

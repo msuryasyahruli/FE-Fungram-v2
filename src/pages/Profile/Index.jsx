@@ -28,6 +28,7 @@ const Index = () => {
   const [savedPosts, setSavedPosts] = useState([]);
   const [savedLoading, setSavedLoading] = useState(false);
   const [followModalType, setFollowModalType] = useState(null);
+  const [isOpeningMessage, setIsOpeningMessage] = useState(false);
   const { getState: getFollowState, toggle: toggleFollow } = useFollowToggle();
 
   const {
@@ -80,10 +81,15 @@ const Index = () => {
   }, [targetUserId, followModalType]);
 
   const handleOpenMessage = async () => {
-    if (!targetUserId || isOwner) return;
-    const conv = await createConversation(targetUserId);
-    if (conv?.id) {
-      navigate(`/chat?c=${conv.id}`);
+    if (!targetUserId || isOwner || isOpeningMessage) return;
+    setIsOpeningMessage(true);
+    try {
+      const conv = await createConversation(targetUserId);
+      if (conv?.id) {
+        navigate(`/chat?c=${conv.id}`);
+      }
+    } finally {
+      setIsOpeningMessage(false);
     }
   };
 
@@ -141,6 +147,7 @@ const Index = () => {
           isFollowing={isFollowing}
           onFollow={handleToggleFollow}
           onMessage={!isOwner && targetUserId ? handleOpenMessage : undefined}
+          isOpeningMessage={isOpeningMessage}
           onOpenFollowers={() => setFollowModalType("followers")}
           onOpenFollowing={() => setFollowModalType("following")}
         />

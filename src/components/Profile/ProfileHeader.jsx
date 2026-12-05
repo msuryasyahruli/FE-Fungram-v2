@@ -15,6 +15,7 @@ const ProfileHeader = ({
   isFollowing = false,
   onFollow,
   onMessage,
+  isOpeningMessage = false,
   onOpenFollowers,
   onOpenFollowing,
 }) => {
@@ -121,7 +122,12 @@ const ProfileHeader = ({
                   {isFollowing ? "Following" : "Follow"}
                 </Button>
                 {onMessage && (
-                  <Button variant="secondary" size="sm" onClick={onMessage}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    loading={isOpeningMessage}
+                    onClick={onMessage}
+                  >
                     Message
                   </Button>
                 )}

@@ -31,12 +31,13 @@ const Index = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const userId = getUserId();
-  const { data: user } = useUser();
+  const { data: user, isLoading: userLoading } = useUser();
   const { preference, systemTheme, setPreference } = useTheme();
 
   const fileInputRef = useRef(null);
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState("");
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const methods = useForm({
     defaultValues: {
@@ -131,6 +132,7 @@ const Index = () => {
   };
 
   const handleLogout = async () => {
+    if (isLoggingOut) return;
     const confirmed = await confirmModal({
       title: "Log out?",
       text: "You will need to sign in again to access your account.",
@@ -138,8 +140,13 @@ const Index = () => {
     });
     if (!confirmed) return;
 
-    await logoutUser();
-    navigate("/login", { replace: true });
+    setIsLoggingOut(true);
+    try {
+      await logoutUser();
+      navigate("/login", { replace: true });
+    } finally {
+      setIsLoggingOut(false);
+    }
   };
 
   const hasChanges = isDirty || Boolean(photoFile);
@@ -188,12 +195,25 @@ const Index = () => {
                 alt={user?.user_nickname || "profile"}
               />
               <div className="min-w-0">
-                <p className="truncate text-base font-semibold text-gray-900 dark:text-gray-100">
-                  {user?.user_nickname || "Loading..."}
-                </p>
-                <p className="truncate text-sm text-gray-600 dark:text-gray-400">
-                  {user?.user_fullname || user?.user_email || ""}
-                </p>
+                {userLoading && !user?.user_nickname ? (
+                  <div
+                    role="status"
+                    aria-label="Loading profile"
+                    className="animate-pulse space-y-2"
+                  >
+                    <div className="h-4 w-28 rounded bg-gray-300 dark:bg-gray-700" />
+                    <div className="h-3.5 w-40 rounded bg-gray-300 dark:bg-gray-700" />
+                  </div>
+                ) : (
+                  <>
+                    <p className="truncate text-base font-semibold text-gray-900 dark:text-gray-100">
+                      {user?.user_nickname || "Account"}
+                    </p>
+                    <p className="truncate text-sm text-gray-600 dark:text-gray-400">
+                      {user?.user_fullname || user?.user_email || ""}
+                    </p>
+                  </>
+                )}
                 {photoFile && (
                   <p className="mt-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">
                     New photo ready to save
@@ -357,6 +377,7 @@ const Index = () => {
               variant="danger"
               size="sm"
               leftIcon={<FaRightFromBracket />}
+              loading={isLoggingOut}
               onClick={handleLogout}
             >
               Log out

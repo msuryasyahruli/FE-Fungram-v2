@@ -4,6 +4,7 @@ import { FaEllipsisVertical } from "react-icons/fa6";
 import SuggestedSection from "../../components/Skeleton/SuggestedSection";
 import Avatar from "../../components/Avatar/Avatar";
 import Button from "../../components/Button/Button";
+import UserRow from "../../components/UserRow/UserRow";
 import { useAllUsers, useUser } from "../../config/redux/hooks";
 import { getUserId } from "../../config/storage";
 import { useFollowToggle } from "../../hooks/useFollowToggle";
@@ -76,34 +77,13 @@ const Suggested = () => {
         suggestedUsers.map((item, index) => {
           const { following } = getState(item.user_id, item.is_following);
           return (
-            <div
+            <UserRow
               key={item.user_id ?? item.user_nickname ?? index}
-              className="flex py-2 justify-between items-center"
-            >
-              <Link
-                to={`/${item.user_nickname}`}
-                className="flex items-center min-w-0"
-              >
-                <Avatar
-                  src={item.user_photo}
-                  size="lg"
-                  alt={item.user_nickname || "profilePic"}
-                />
-                <div className="px-2 min-w-0">
-                  <p className="font-semibold truncate">{item.user_nickname}</p>
-                  <p className="text-gray-600 dark:text-gray-400 truncate text-sm">
-                    {item.user_fullname}
-                  </p>
-                </div>
-              </Link>
-              <Button
-                variant={following ? "secondary" : "ghost"}
-                size="sm"
-                onClick={() => toggle(item.user_id, item.is_following)}
-              >
-                {following ? "Following" : "Follow"}
-              </Button>
-            </div>
+              user={item}
+              avatarSize="lg"
+              isFollowing={following}
+              onToggleFollow={(u) => toggle(u.user_id, u.is_following)}
+            />
           );
         })
       )}

@@ -2,7 +2,7 @@
 
 Photo-sharing social web application built with React 18, Vite 8, Redux, Tailwind CSS, and Material UI.
 
-<img src="./src/assets/fungram.png" alt="Fungram preview" width="600" />
+<img src="./src/assets/Macbook-Air-Funtech.png" alt="Fungram preview" width="600" />
 
 ## Features
 

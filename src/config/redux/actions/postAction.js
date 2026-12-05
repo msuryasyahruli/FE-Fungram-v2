@@ -3,6 +3,16 @@ import Toast from "../../toast";
 import { POST_TYPES } from "../actionTypes";
 import { runMutation } from "./requestHelper";
 
+export const fetchPaginatedPosts = async ({ page = 1, limit = 12 } = {}) => {
+  const { data } = await fetch.get(`${BASE_URL}/post`, {
+    params: { page, limit },
+  });
+  return {
+    posts: Array.isArray(data.data) ? data.data : [],
+    pagination: data.pagination || {},
+  };
+};
+
 export const getPosts = (params) => {
   return async (dispatch) => {
     dispatch({ type: POST_TYPES.GET_ALL_POSTS_LOADING });

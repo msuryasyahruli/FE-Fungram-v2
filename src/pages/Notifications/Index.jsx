@@ -44,12 +44,18 @@ const Index = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [refetchKey, setRefetchKey] = useState(0);
+  const [isMarkingAll, setIsMarkingAll] = useState(false);
   const { notifications, unreadCount, isLoading, isError } =
     useNotifications(refetchKey);
 
-  const handleMarkAllRead = () => {
-    if (unreadCount === 0) return;
-    dispatch(markNotificationsRead());
+  const handleMarkAllRead = async () => {
+    if (unreadCount === 0 || isMarkingAll) return;
+    setIsMarkingAll(true);
+    try {
+      await dispatch(markNotificationsRead());
+    } finally {
+      setIsMarkingAll(false);
+    }
   };
 
   const handleMarkSingleRead = (item) => {
@@ -78,6 +84,7 @@ const Index = () => {
                 variant="icon"
                 size="sm"
                 aria-label="Mark all notifications as read"
+                loading={isMarkingAll}
                 onClick={handleMarkAllRead}
               >
                 <FaCheckDouble className="text-[#0095F6]" />
@@ -102,6 +109,7 @@ const Index = () => {
               variant="ghost"
               size="sm"
               leftIcon={<FaCheckDouble />}
+              loading={isMarkingAll}
               onClick={handleMarkAllRead}
             >
               Mark all read

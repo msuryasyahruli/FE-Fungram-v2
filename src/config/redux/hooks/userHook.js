@@ -20,16 +20,17 @@ export const useUser = (refetch, nick) => {
   };
 };
 
-export const useAllUsers = (refetch) => {
+export const useAllUsers = (refetch, { enabled = true } = {}) => {
   const dispatch = useDispatch();
   const { data, pagination, isLoading, isError } = useSelector(
     (s) => s.user.listUser
   );
 
   useEffect(() => {
+    if (!enabled) return;
     dispatch(getAllUsers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refetch]);
+  }, [refetch, enabled]);
 
   return {
     data: data || [],

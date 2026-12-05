@@ -31,11 +31,17 @@ const Content = () => {
           dataLength={posts.length}
           next={loadMore}
           hasMore={hasMore}
+          scrollThreshold="200px"
+          style={{ overflow: "visible" }}
           loader={<Spinner />}
         >
           <div>
             {posts.map((post, index) => (
-              <Card post={post} key={post.post_id ?? index} />
+              <Card
+                post={post}
+                key={post.post_id ?? index}
+                onDeleted={retry}
+              />
             ))}
           </div>
         </InfiniteScroll>

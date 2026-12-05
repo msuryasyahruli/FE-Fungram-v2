@@ -117,3 +117,15 @@ dialog::backdrop {
     transform: scaleX(1);
   }
 }
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  @supports not (scrollbar-width: none) {
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
